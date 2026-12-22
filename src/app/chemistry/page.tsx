@@ -1,5 +1,6 @@
 // src/app/chemistry/page.tsx
-import { getAllPosts, Post } from "@/lib/posts"
+import { getAllPosts } from "@/lib/posts"
+import { Post } from "@/lib/utils"
 import ChemistryGrid from "@/components/ChemistryGrid"
 import BenzeneBackground from "@/components/BenzeneBackground"
 

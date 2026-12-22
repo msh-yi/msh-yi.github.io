@@ -1,43 +1,38 @@
 // src/components/MarkdownComponents.tsx
-import { ReactNode } from 'react'
+import type { Components } from 'react-markdown'
 
-interface MarkdownComponentProps {
-  children?: ReactNode
-  [key: string]: any
-}
-
-export const MarkdownComponents = {
-  h1: ({ children }: MarkdownComponentProps) => (
+export const MarkdownComponents: Components = {
+  h1: ({ children }) => (
     <h1 className="text-4xl font-bold text-slate-900 mt-12 mb-6 border-b-2 border-slate-200 pb-2 first:mt-0">
       {children}
     </h1>
   ),
   
-  h2: ({ children }: MarkdownComponentProps) => (
+  h2: ({ children }) => (
     <h2 className="text-3xl font-bold text-slate-900 mt-10 mb-4 border-b border-slate-200 pb-2">
       {children}
     </h2>
   ),
   
-  h3: ({ children }: MarkdownComponentProps) => (
+  h3: ({ children }) => (
     <h3 className="text-2xl font-semibold text-slate-900 mt-8 mb-3">
       {children}
     </h3>
   ),
   
-  h4: ({ children }: MarkdownComponentProps) => (
+  h4: ({ children }) => (
     <h4 className="text-xl font-semibold text-slate-900 mt-6 mb-2">
       {children}
     </h4>
   ),
   
-  p: ({ children }: MarkdownComponentProps) => (
+  p: ({ children }) => (
     <p className="text-slate-700 leading-relaxed mb-6 text-lg">
       {children}
     </p>
   ),
   
-  a: ({ href, children }: MarkdownComponentProps) => (
+  a: ({ href, children }) => (
     <a 
       href={href} 
       className="text-amber-600 hover:text-amber-700 hover:underline transition-colors font-medium"
@@ -48,15 +43,15 @@ export const MarkdownComponents = {
     </a>
   ),
   
-  strong: ({ children }: MarkdownComponentProps) => (
+  strong: ({ children }) => (
     <strong className="text-slate-900 font-semibold">{children}</strong>
   ),
   
-  em: ({ children }: MarkdownComponentProps) => (
+  em: ({ children }) => (
     <em className="text-slate-700 italic">{children}</em>
   ),
   
-  code: ({ children, className }: MarkdownComponentProps) => {
+  code: ({ children, className }) => {
     const isInline = !className
     if (isInline) {
       return (
@@ -72,37 +67,37 @@ export const MarkdownComponents = {
     )
   },
   
-  pre: ({ children }: MarkdownComponentProps) => (
+  pre: ({ children }) => (
     <pre className="bg-slate-900 text-slate-100 p-6 rounded-lg overflow-x-auto my-6 text-sm">
       {children}
     </pre>
   ),
   
-  blockquote: ({ children }: MarkdownComponentProps) => (
+  blockquote: ({ children }) => (
     <blockquote className="border-l-4 border-amber-400 bg-amber-50 pl-6 py-4 my-6 italic text-amber-900 rounded-r">
       {children}
     </blockquote>
   ),
   
-  ul: ({ children }: MarkdownComponentProps) => (
+  ul: ({ children }) => (
     <ul className="list-disc pl-6 mb-6 space-y-2 marker:text-amber-500">
       {children}
     </ul>
   ),
   
-  ol: ({ children }: MarkdownComponentProps) => (
+  ol: ({ children }) => (
     <ol className="list-decimal pl-6 mb-6 space-y-2 marker:text-amber-500">
       {children}
     </ol>
   ),
   
-  li: ({ children }: MarkdownComponentProps) => (
+  li: ({ children }) => (
     <li className="text-slate-700 leading-relaxed">
       {children}
     </li>
   ),
   
-  table: ({ children }: MarkdownComponentProps) => (
+  table: ({ children }) => (
     <div className="overflow-x-auto my-8">
       <table className="w-full border-collapse border border-slate-300 text-sm">
         {children}
@@ -110,33 +105,34 @@ export const MarkdownComponents = {
     </div>
   ),
   
-  thead: ({ children }: MarkdownComponentProps) => (
+  thead: ({ children }) => (
     <thead className="bg-slate-50">
       {children}
     </thead>
   ),
   
-  tbody: ({ children }: MarkdownComponentProps) => (
+  tbody: ({ children }) => (
     <tbody>
       {children}
     </tbody>
   ),
   
-  th: ({ children }: MarkdownComponentProps) => (
+  th: ({ children }) => (
     <th className="border border-slate-300 px-4 py-3 text-left font-semibold text-slate-900">
       {children}
     </th>
   ),
   
-  td: ({ children }: MarkdownComponentProps) => (
+  td: ({ children }) => (
     <td className="border border-slate-300 px-4 py-3 text-slate-700">
       {children}
     </td>
   ),
   
   // Simplified image styling - no figure wrapper
-  img: ({ src, alt }: MarkdownComponentProps) => (
+  img: ({ src, alt }) => (
     <span className="block my-8">
+      {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
       <img 
         src={src} 
         alt={alt} 
@@ -155,7 +151,7 @@ export const MarkdownComponents = {
   ),
 
   // Handle iframes - simplified without figure
-  iframe: ({ src, width, height, id, ...props }: MarkdownComponentProps) => {
+  iframe: ({ src, width, height, id, ...props }) => {
     // Special handling for your scaled-frame
     if (id === 'scaled-frame') {
       return (
@@ -189,14 +185,14 @@ export const MarkdownComponents = {
   style: () => null,
 
   // Handle mark tags properly
-  mark: ({ children }: MarkdownComponentProps) => (
+  mark: ({ children }) => (
     <mark className="bg-amber-200 text-amber-900 px-2 py-1 rounded font-medium">
       {children}
     </mark>
   ),
 
   // Handle divs
-  div: ({ id, className, children, ...props }: MarkdownComponentProps) => {
+  div: ({ id, className, children, ...props }) => {
     // Special handling for your scaled-frame
     if (id === 'scaled-frame') {
       return (
@@ -212,7 +208,7 @@ export const MarkdownComponents = {
     
     return (
       <div 
-        className={`${className || ''}`}
+        className={className || ''}
         {...props}
       >
         {children}

@@ -5,6 +5,12 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ChevronUpIcon } from "@heroicons/react/24/outline";
 
+const navLinks = [
+  { href: "/chemistry", label: "posts" },
+  { href: "/about", label: "about" },
+  { href: "/cv", label: "CV" },
+];
+
 export default function ChemistryHeader() {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [headerStyle, setHeaderStyle] = useState<React.CSSProperties>({});
@@ -105,62 +111,26 @@ export default function ChemistryHeader() {
 
           <div className="absolute left-1/2 transform -translate-x-1/2">
             <nav className="flex items-center space-x-8">
-              <Link href="/chemistry" className="group">
-                <h2
-                  className="text-xl text-[#00356b] hover:text-[#001a2e] 
-                    transition-all duration-500 ease-out
-                    hover:tracking-wide"
-                  style={{
-                    fontFamily: "neue-haas-grotesk-display, sans-serif",
-                    fontWeight: 600,
-                    fontStyle: "normal",
-                  }}
-                >
-                  posts
-                </h2>
-                <div
-                  className="h-0.5 w-0 bg-gradient-to-r from-[#00356b] to-[#001a2e] 
-                    transition-all duration-500 ease-out group-hover:w-full mt-1"
-                ></div>
-              </Link>
-
-              <Link href="/about" className="group">
-                <h2
-                  className="text-xl text-[#00356b] hover:text-[#001a2e] 
-                    transition-all duration-500 ease-out
-                    hover:tracking-wide"
-                  style={{
-                    fontFamily: "neue-haas-grotesk-display, sans-serif",
-                    fontWeight: 600,
-                    fontStyle: "normal",
-                  }}
-                >
-                  about
-                </h2>
-                <div
-                  className="h-0.5 w-0 bg-gradient-to-r from-[#00356b] to-[#001a2e] 
-                  transition-all duration-500 ease-out group-hover:w-full mt-1"
-                ></div>
-              </Link>
-
-              <Link href="/cv" className="group">
-                <h2
-                  className="text-xl text-[#00356b] hover:text-[#001a2e] 
-                    transition-all duration-500 ease-out
-                    hover:tracking-wide"
-                  style={{
-                    fontFamily: "neue-haas-grotesk-display, sans-serif",
-                    fontWeight: 600,
-                    fontStyle: "normal",
-                  }}
-                >
-                  CV
-                </h2>
-                <div
-                  className="h-0.5 w-0 bg-gradient-to-r from-[#00356b] to-[#001a2e] 
-                  transition-all duration-500 ease-out group-hover:w-full mt-1"
-                ></div>
-              </Link>
+              {navLinks.map(({ href, label }) => (
+                <Link key={href} href={href} className="group">
+                  <h2
+                    className="text-xl text-[#00356b] hover:text-[#001a2e] 
+                      transition-all duration-500 ease-out
+                      hover:tracking-wide"
+                    style={{
+                      fontFamily: "neue-haas-grotesk-display, sans-serif",
+                      fontWeight: 600,
+                      fontStyle: "normal",
+                    }}
+                  >
+                    {label}
+                  </h2>
+                  <div
+                    className="h-0.5 w-0 bg-gradient-to-r from-[#00356b] to-[#001a2e] 
+                      transition-all duration-500 ease-out group-hover:w-full mt-1"
+                  ></div>
+                </Link>
+              ))}
             </nav>
           </div>
 

@@ -1,6 +1,7 @@
 // src/app/fun/page.tsx
 import Link from "next/link";
-import { getAllPosts, Post, formatDate } from "@/lib/posts";
+import { getAllPosts } from "@/lib/posts";
+import { Post, formatDate } from "@/lib/utils";
 
 export default async function FunPage(): Promise<React.JSX.Element> {
   let posts: Post[] = [];

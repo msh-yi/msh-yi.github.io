@@ -5,7 +5,8 @@ import remarkGfm from 'remark-gfm'
 import remarkUnwrapImages from 'remark-unwrap-images'
 import rehypeRaw from 'rehype-raw'
 import rehypeHighlight from 'rehype-highlight'
-import { getPostBySlug, getPostSlugs, Post, formatDate } from '@/lib/posts'
+import { getPostBySlug, getPostSlugs } from '@/lib/posts'
+import { formatDate } from '@/lib/utils'
 import PostNavigation from '@/components/PostNavigation'
 import { MarkdownComponents } from '@/components/MarkdownComponents'
 
@@ -33,12 +34,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PostPage({ params }: Props) {
   try {
     const { slug } = await params
-    const post: Post = await getPostBySlug(slug)
+    const post = await getPostBySlug(slug)
 
     return (
       <div className="relative min-h-screen bg-white">
         <div className="max-w-4xl mx-auto px-6 py-12">
-          <PostNavigation section={post.meta.section} />
+          <PostNavigation />
           
           <article>
             <header className="mb-12">
@@ -76,7 +77,7 @@ export default async function PostPage({ params }: Props) {
     console.error('Error loading post:', error)
     return (
       <div className="max-w-2xl mx-auto py-16 px-6 text-center">
-        <PostNavigation section="chemistry" />
+        <PostNavigation />
         <h1 className="text-3xl font-bold text-slate-800 mb-4">Post Not Found</h1>
         <p className="text-slate-600 text-lg">
           Sorry, the post you're looking for doesn't exist or couldn't be loaded.

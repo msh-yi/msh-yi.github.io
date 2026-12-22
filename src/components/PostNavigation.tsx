@@ -4,11 +4,7 @@
 import { ArrowLeftIcon } from '@heroicons/react/24/outline'
 import { useRouter } from 'next/navigation'
 
-interface PostNavigationProps {
-  section: string
-}
-
-export default function PostNavigation({ section }: PostNavigationProps) {
+export default function PostNavigation() {
   const router = useRouter()
 
   const handleBack = () => {

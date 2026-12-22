@@ -3,15 +3,6 @@
 
 import { motion } from 'framer-motion'
 import Image from 'next/image'
-import { EnvelopeIcon } from '@heroicons/react/24/solid'
-import { 
-  FaGithub, 
-  FaGoogleScholar,
-  FaOrcid,
-  FaLinkedin,
-  FaXTwitter 
-} from 'react-icons/fa6'
-import Link from 'next/link'
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -52,7 +43,7 @@ export default function AboutContent() {
             {/* Headshot */}
             <div className="relative bg-white rounded-2xl shadow-lg">
               <Image
-                src="/images/headshot.png" // You'll need to add this to your public/images folder
+                src="/images/headshot.png"
                 alt="Marcus Sak"
                 width={400}
                 height={400}

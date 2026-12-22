@@ -170,8 +170,10 @@ export default function BenzeneBackground() {
     ));
   }, []);
 
+  const hasGrid = hexGrid.length > 0;
+
   useEffect(() => {
-    if (hexGrid.length === 0) return;
+    if (!hasGrid) return;
 
     if (intervalRef.current) {
       clearInterval(intervalRef.current);
@@ -213,7 +215,7 @@ export default function BenzeneBackground() {
         clearInterval(intervalRef.current);
       }
     };
-  }, [hexGrid.length > 0]);
+  }, [hasGrid]);
 
   useEffect(() => {
     return () => {
