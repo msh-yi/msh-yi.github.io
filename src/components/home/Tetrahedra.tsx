@@ -2,7 +2,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { REDUCED, scroll } from './scroll'
+import { REDUCED, clamp, scroll } from './scroll'
 
 // Pale tetrahedral centres drifting behind the page. They sit on the page, so
 // scrolling carries them along until the edge of the window catches them and
@@ -56,7 +56,6 @@ const multiply = (a: number[], b: number[]) =>
 const apply = (m: number[], v: V): V =>
   [m[0] * v[0] + m[1] * v[1] + m[2] * v[2], m[3] * v[0] + m[4] * v[1] + m[5] * v[2], m[6] * v[0] + m[7] * v[1] + m[8] * v[2]]
 const randomAxis = (): V => unit([Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5])
-const clamp = (n: number, low: number, high: number) => Math.max(low, Math.min(high, n))
 
 export default function Tetrahedra() {
   const ref = useRef<HTMLCanvasElement>(null)
@@ -66,8 +65,7 @@ export default function Tetrahedra() {
     const ctx = canvas?.getContext('2d')
     if (!canvas || !ctx) return
     const reduced = window.matchMedia(REDUCED)
-    const track = canvas.closest('.track')
-    const scrolled = () => window.scrollY + (track?.scrollTop || 0)
+    const scrolled = () => window.scrollY + scroll.y
     const pointer = { x: 0, y: 0, vx: 0, vy: 0, on: false }
     let pieces: Piece[] = []
     let w = 0, h = 0, frame = 0, last = 0, lastX = scroll.x, lastY = scrolled()

@@ -40,6 +40,11 @@ body { margin: 0; }
 
 .site .bg { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .site .panel { position: relative; }
+/* Cells that are not at rest darken slightly and fade; Track.tsx sets how much */
+.site .veil { position: absolute; inset: 0; z-index: -1; opacity: 0; background: rgb(17 17 17 / 0.035); pointer-events: none; }
+.site .panel[data-near] { will-change: transform; }
+.site .panel[data-near] > * { will-change: opacity; }
+.site[data-dragging] { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 
 /* Type */
 .site :is(h1, h2, h3, h4) { font-weight: 650; font-stretch: 80%; line-height: 0.98; letter-spacing: -0.02em; text-wrap: balance; }
@@ -71,7 +76,7 @@ body { margin: 0; }
 
 /* Shapes: a solid middle and two outlines, with white between.
    --u is the unit they scale by, --g the width of one white band. */
-.site .shape { --u: 1vh; --g: calc(1.3 * var(--u)); position: absolute; inset: 0; pointer-events: none; transform: translateX(calc(var(--away, 0) * 0.12px)); }
+.site .shape { --u: 1vh; --g: calc(1.3 * var(--u)); position: absolute; inset: 0; pointer-events: none; }
 .site .shape i, .site .about header img {
   background: var(--c);
   box-shadow:
@@ -169,16 +174,10 @@ body { margin: 0; }
 /* Wide screens */
 @media (min-width: 900px) and (min-height: 560px) {
   /* Home: the endless sideways track */
-  .site.track { position: fixed; inset: 0; overflow: clip; touch-action: none; display: flex; }
-  .site.track:not([data-sideways]) { overflow-x: auto; }
-  .site[data-dragging] { cursor: grabbing; user-select: none; }
-  .site .panel { flex: none; height: 100vh; transition: background-color 0.5s; }
-  .site .panel > * { transition: opacity 0.5s; }
-  /* Panels you have not reached yet sit on a slightly darker ground, with their
-     contents faded, and clear up once they are at the centre of the window. */
-  .site[data-live] .panel:not([data-current]) { background-color: rgb(17 17 17 / 0.035); }
-  .site[data-live] .panel:not([data-current]) > * { opacity: 0.35; }
-  .site[data-sideways] .panel { position: absolute; left: 0; top: 0; will-change: transform; }
+  .site.track { position: fixed; inset: 0; display: flex; overflow: auto hidden; }
+  .site.track[data-live] { overflow: clip; touch-action: pinch-zoom; }
+  .site .panel { flex: none; height: 100vh; }
+  .site[data-live] .panel { position: absolute; left: 0; top: 0; }
 
   .site .hello { width: 100vw; }
   .site .intro { position: absolute; left: var(--gutter); top: 50%; transform: translateY(-56%); }
@@ -229,11 +228,12 @@ body { margin: 0; }
   .site.page { overflow-x: clip; padding-bottom: calc(var(--bar) + 30px); }
   .site .bg { height: calc(100% - var(--bar)); }
 
-  /* Home: every cell fills the screen above the bar, and scrolling snaps to it */
-  .site.track { position: fixed; inset: 0 0 var(--bar); overflow: hidden auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; }
-  .site.track::-webkit-scrollbar { display: none; }
-  .site .panel { min-height: 100%; scroll-snap-align: start; scroll-snap-stop: always; background-color: rgb(17 17 17 / calc(0.035 * var(--dim, 0))); }
-  .site .panel > * { opacity: calc(1 - 0.65 * var(--dim, 0)); }
+  /* Home: every cell fills the screen above the bar */
+  .site.track { position: fixed; inset: 0 0 var(--bar); overflow: hidden auto; }
+  .site.track[data-live] { overflow: clip; touch-action: pinch-zoom; }
+  .site .panel { min-height: 100%; }
+  .site[data-live] .panel { position: absolute; left: 0; right: 0; top: 0; }
+
   .site .hello { display: flex; align-items: flex-end; padding: 0 var(--gutter) 40px; overflow: clip; }
   .site .intro { position: relative; }
   .site .hello h1 { font-size: clamp(60px, 21vw, 130px); }

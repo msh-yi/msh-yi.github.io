@@ -16,7 +16,7 @@ npm run build  # static export to ./out
 - `content/posts/`: one Markdown file per item, with front matter: `title`, `date`, `category` (`publications`, `blog` or `literature`), and optionally `oneLiner`, `pdfUrl`, and for papers `authors`, `journal`, `year`, `volume`, `pages`, `doi`, `figure`, `figureAlt`, `abstract`
 - `src/app/page.tsx`: home page; `src/app/about/page.tsx`: About and CV text
 - `src/app/site.css`: all styles
-- `src/components/home/`: the sideways track, corner links, tetrahedra and item views
+- `src/components/home/`: the snapping track (`Track.tsx`; `STIFFNESS` sets how quickly cells settle), corner links, tetrahedra and item views
 - `scripts/render-slides.mjs`: turns the literature PDFs into slide images at build time (needs poppler)
 - `public/`: images, PDFs and embedded figures
 

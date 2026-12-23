@@ -24,6 +24,7 @@ export default async function HomePage() {
       <Tetrahedra />
 
       <section className="panel hello" id="hello" data-panel="hello">
+        <span className="veil" aria-hidden="true" />
         <div className="shape shape-hello" aria-hidden="true"><i /><i /></div>
         <div className="intro">
           <h1 data-text><span>Hello! I’m Marcus</span></h1>
@@ -39,6 +40,7 @@ export default async function HomePage() {
 
       {SECTIONS.map(({ id, title, subtitle }) => [
         <section key={id} className="panel divider" id={id} data-panel={id}>
+          <span className="veil" aria-hidden="true" />
           <div className={`shape shape-${id}`} aria-hidden="true"><i /><i /></div>
           <div className="heading">
             <h2 data-text><span>{title}</span></h2>

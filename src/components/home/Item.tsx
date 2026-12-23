@@ -25,6 +25,7 @@ export default function Item({ post, tint }: { post: Post; tint: number }) {
   return (
     <article className={`panel item ${figure ? 'pictured' : `plain tint-${tint % 4}`}`} data-panel={meta.category}
       data-long={plain(title).length > 95 || undefined}>
+      <span className="veil" aria-hidden="true" />
       <div className="text">
         {opens ? (
           <Sheet slug={slug} title={title} summary={summary} links={meta.category === 'publications' && <Links meta={meta} />}
