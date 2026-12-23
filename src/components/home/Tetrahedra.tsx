@@ -3,7 +3,7 @@
 
 import { useEffect, useRef } from 'react'
 import { REDUCED, clamp, scroll } from './scroll'
-import { drawVoltammogram } from './voltammogram'
+import { drawVoltammogram, nameOf } from './voltammogram'
 
 // Pale tetrahedral centres drifting behind the page. They sit on the page, so
 // scrolling carries them along until the edge of the window catches them and
@@ -17,6 +17,7 @@ const DIRECTIONS: V[] = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]].map(v
 const THICK = 0.2 // half the width of an arm, as a share of its length
 const EASE = 0.022 // how quickly a push wears off
 const FLIP = 32 // frames an inversion takes
+const SWAP = 20 // frames one voltammogram takes to become another
 // Flattening along this line swaps the first two arms, which is the other hand.
 const MIRROR: V = [0, Math.SQRT1_2, Math.SQRT1_2]
 
@@ -49,7 +50,7 @@ interface Piece {
   axis: V; turn: number[]
   right: boolean; flip: number // which hand, and frames left of an inversion
   form: number // 0 a tetrahedral centre, 1 a voltammogram
-  lossy: boolean; loss: number; age: number // for voltammograms
+  shape: number; swap: number // which voltammogram, and frames left of a change to the next
 }
 
 function rotation([x, y, z]: V, angle: number) {
@@ -96,7 +97,7 @@ export default function Tetrahedra() {
     const reduced = window.matchMedia(REDUCED)
     const scrolled = () => window.scrollY + scroll.y
     const cv = document.getElementById('cv')
-    const inCv = (p: Piece) => cv !== null && p.y > cv.getBoundingClientRect().top
+    const cvTop = () => cv ? cv.getBoundingClientRect().top : Infinity
     let tagged: Piece | null = null, hide = 0
     const pointer = { x: 0, y: 0, vx: 0, vy: 0, on: false }
     let pieces: Piece[] = []
@@ -111,7 +112,7 @@ export default function Tetrahedra() {
         const heading = Math.random() * Math.PI * 2
         const piece: Piece = {
           x: r + Math.random() * (w - 2 * r), y: r + Math.random() * (h - 2 * r), vx: 0, vy: 0, r,
-          heading, wait: 0, swept: 0, flip: 0, form: 0, lossy: false, loss: 0, age: Math.floor(Math.random() * 900), right: i % 2 === 0, tints: i % 2 ? [b, a, c, d] : [a, b, c, d],
+          heading, wait: 0, swept: 0, flip: 0, form: 0, shape: i, swap: 0, right: i % 2 === 0, tints: i % 2 ? [b, a, c, d] : [a, b, c, d],
           axis: randomAxis(), turn: rotation(randomAxis(), Math.random() * 6),
         }
         // On the first panel they spill out from behind the big circle.
@@ -128,16 +129,16 @@ export default function Tetrahedra() {
     }
 
     const step = (dx: number, dy: number) => {
-      const reach = w < 900 ? 100 : 170
+      const reach = w < 900 ? 100 : 170, below = cvTop()
       for (const p of pieces) {
         if (p.wait > 0) { p.wait--; continue }
-        p.age++
-        p.form = clamp(p.form + (inCv(p) ? 0.06 : -0.06), 0, 1)
-        p.loss = clamp(p.loss + (p.lossy ? 0.04 : -0.04), 0, 1)
+        p.form = clamp(p.form + (p.y > below ? 0.06 : -0.06), 0, 1)
+        if (p.swap && --p.swap === SWAP / 2) p.shape++
         // Ease back to a slow drift after any push
         p.heading += (Math.random() - 0.5) * 0.06
-        p.vx += (Math.cos(p.heading) * 0.35 - p.vx) * EASE
-        p.vy += (Math.sin(p.heading) * 0.35 - p.vy) * EASE
+        const pace = 0.35 + 0.55 * p.form // voltammograms are livelier
+        p.vx += (Math.cos(p.heading) * pace - p.vx) * EASE
+        p.vy += (Math.sin(p.heading) * pace - p.vy) * EASE
 
         if (pointer.on) {
           const px = p.x - pointer.x, py = p.y - pointer.y, d = Math.hypot(px, py) || 1
@@ -209,7 +210,11 @@ export default function Tetrahedra() {
         if (p.wait > 0) continue
         // Shrinks away as one thing and pops up as the other
         const size = p.r * Math.abs(2 * p.form - 1)
-        if (p.form > 0.5) { drawVoltammogram(ctx, p.x, p.y, size, TINTS[n % 4], p.loss, p.age); continue }
+        if (p.form > 0.5) {
+          const shown = size * (p.swap ? Math.abs(2 * p.swap / SWAP - 1) : 1)
+          drawVoltammogram(ctx, p.x, p.y, shown, TINTS[n % 4], p.shape)
+          continue
+        }
         // While inverting, squashed flat and out the other side
         const squash = p.flip ? Math.cos(Math.PI * (1 - p.flip / FLIP)) || 0.01 : 1
         const place = (v: V) => apply(p.turn, squash === 1 ? v : stretch(v, squash))
@@ -269,11 +274,11 @@ export default function Tetrahedra() {
       if (reduced.matches) paint()
     }
 
-    // The product starts, or stops, reacting away before the return sweep
-    const react = (p: Piece) => {
-      p.lossy = !p.lossy
-      say(p, p.lossy ? 'irreversible' : 'reversible')
-      if (reduced.matches) { p.loss = Number(p.lossy); paint() }
+    // On to the next voltammogram in the library
+    const change = (p: Piece) => {
+      if (p.swap) return
+      say(p, nameOf(p.shape + 1))
+      if (reduced.matches) { p.shape++; paint() } else p.swap = SWAP
     }
 
     const tap = (e: MouseEvent) => {
@@ -289,7 +294,7 @@ export default function Tetrahedra() {
       }
       const shape = shapeAt(x, y)
       if (shape && gap > 12) hurry(shape, reduced.matches)
-      else if (nearest) (nearest.form > 0.5 ? react : invert)(nearest)
+      else if (nearest) (nearest.form > 0.5 ? change : invert)(nearest)
     }
 
     const tick = (now: number) => {
@@ -314,7 +319,8 @@ export default function Tetrahedra() {
     // Without the animation, scrolling still has to change what is drawn
     const settle = () => {
       if (!reduced.matches || !cv) return
-      for (const p of pieces) p.form = Number(inCv(p))
+      const top = cvTop()
+      for (const p of pieces) p.form = Number(p.y > top)
       paint()
     }
 

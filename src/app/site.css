@@ -186,7 +186,7 @@ body { margin: 0; }
 .site .cv-hint[data-seen] { opacity: 0; visibility: hidden; }
 .site .cv-hint span { display: inline-block; margin-left: 2px; color: var(--hot); }
 @media (prefers-reduced-motion: no-preference) {
-  .site .cv-hint span { animation: bob 0.9s ease-in-out infinite alternate; }
+  .site .cv-hint:not([data-seen]) span { animation: bob 0.9s ease-in-out infinite alternate; }
 }
 @keyframes bob { from { transform: translateY(-2px); } to { transform: translateY(4px); } }
 .site .cv > h2 { font-size: clamp(90px, 17vw, 260px); line-height: 0.8; letter-spacing: -0.045em; }
