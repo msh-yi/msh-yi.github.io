@@ -18,8 +18,8 @@ function slidesFor(slug: string): string[] {
 }
 
 function Authors({ names }: { names: string }) {
-  const [before, after] = names.split('Sak, M. H.')
-  return <p className="authors" data-text><span>{before}<strong>Sak, M. H.</strong>{after}</span></p>
+  const [before, after] = names.split('Marcus H. Sak')
+  return <p className="authors" data-text><span>{before}<strong>Marcus H. Sak</strong>{after}</span></p>
 }
 
 function Citation({ meta }: Pick<Post, 'meta'>) {
