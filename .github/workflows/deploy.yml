@@ -30,6 +30,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
         
+      - name: Install poppler (renders the slide decks)
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+
       - name: Build with Next.js
         run: npm run build
           

@@ -20,6 +20,9 @@
 # production
 /build
 
+# rendered from public/pdfs by scripts/render-slides.mjs
+/public/slides/
+
 # misc
 .DS_Store
 *.pem

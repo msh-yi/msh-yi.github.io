@@ -35,7 +35,7 @@ export default function CVContent() {
       <motion.header variants={itemVariants} className="text-center mb-20">
         <h1 className="text-5xl font-light text-slate-900 mb-4">Marcus H. Sak</h1>
         <div className="flex justify-center gap-8 text-slate-600">
-          <span>msak@g.harvard.edu</span>
+          <span>marcussa@mit.edu</span>
         </div>
       </motion.header>
 
@@ -123,10 +123,10 @@ export default function CVContent() {
             <ol className="space-y-6">
               <li className="text-slate-800 leading-relaxed">
                 <span className="font-medium">Sak, M. H.†; Jiang, Y.†; Jacobsen, E. N.; Liu, R. Y.</span> Dual-Ligand System for Mild Decarbonylative Suzuki–Miyaura Cross-Coupling of Aroyl Chlorides.{' '}
-                <span className="text-slate-600 italic">ACS Catal.</span> <span className="font-medium">2026</span>, DOI: 10.1021/acscatal.5c08167.
+                <span className="text-slate-600 italic">ACS Catal.</span> <span className="font-medium">2026</span>, <span className="italic">16</span>, 5432.
               </li>
               <li className="text-slate-800 leading-relaxed">
-                <span className="font-medium">Sak, M. H.; Liu, R. Y.; Kwan, E. E.; Jacobsen, E. N.</span> Accelerating the Discovery of Cooperative Catalysis.{' '}
+                <span className="font-medium">Sak, M. H.; Liu, R. Y.; Kwan, E. E.; Jacobsen, E. N.</span> Accelerating the Discovery of Multicatalytic Cooperativity.{' '}
                 <span className="text-slate-600 italic">Nature</span> <span className="font-medium">2025</span>, <span className="italic">648</span>, 333.
               </li>
               <li className="text-slate-800 leading-relaxed">
@@ -134,7 +134,7 @@ export default function CVContent() {
                 <span className="text-slate-600 italic">Chem. Rev.</span> <span className="font-medium">2025</span>, <span className="italic">125</span>, 8319.
               </li>
               <li className="text-slate-800 leading-relaxed">
-                <span className="font-medium">Sak, M. H.†; Lovinger, G. J.†; Jacobsen, E. N.</span> Catalysis of An S<sub>N</sub>2 Pathway by Geometric Preorganization.{' '}
+                <span className="font-medium">Lovinger, G. J.†; Sak, M. H.†; Jacobsen, E. N.</span> Catalysis of An S<sub>N</sub>2 Pathway by Geometric Preorganization.{' '}
                 <span className="text-slate-600 italic">Nature</span> <span className="font-medium">2024</span>, <span className="italic">632</span>, 1052.
               </li>
               <li className="text-slate-800 leading-relaxed">

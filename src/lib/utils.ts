@@ -9,6 +9,17 @@ export interface PostMeta {
   featuredImage?: string
   excerpt?: string
   pdfUrl?: string
+  oneLiner?: string
+  // Publications only
+  authors?: string
+  journal?: string
+  year?: string
+  volume?: string
+  pages?: string
+  doi?: string
+  figure?: string
+  figureAlt?: string
+  abstract?: string
 }
 
 export interface Post {

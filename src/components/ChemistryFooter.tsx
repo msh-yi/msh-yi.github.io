@@ -17,7 +17,7 @@ export default function ChemistryFooter() {
           {/* Social Icons - Left side */}
           <div className="flex space-x-6">
             <a
-              href="mailto:msak@g.harvard.edu"
+              href="mailto:marcussa@mit.edu"
               className="text-slate-400 hover:text-red-500 transition-colors duration-200"
               aria-label="Email"
             >
