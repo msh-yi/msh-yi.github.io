@@ -174,12 +174,11 @@ export default function Track({ children }: { children: ReactNode }) {
         if (!drag.moved) {
           if (Math.abs(now - drag.from) < 6) return
           drag.moved = true
-          drag.from = drag.line = now
+          drag.from += Math.sign(now - drag.from) * 6
+          drag.line = drag.from
           drag.begin = pos
-          drag.time = e.timeStamp
           speed = 0
           root.dataset.dragging = ''
-          return
         }
         const dt = Math.max(1, e.timeStamp - drag.time) / 1000
         speed = speed * 0.4 + ((drag.line - now) / dt) * 0.6
