@@ -5,18 +5,18 @@ import { ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import { HORIZONTAL, REDUCED, mod, scroll } from './scroll'
 
 const SECTIONS = [
-  { id: 'publications', label: 'Publications' },
-  { id: 'blog', label: 'Blog' },
-  { id: 'literature', label: 'Literature' },
+  { id: 'publications', label: 'publications' },
+  { id: 'blog', label: 'blog' },
+  { id: 'literature', label: 'literature' },
 ]
 
 const OUTSIDE = [
-  { label: 'GitHub', href: 'https://github.com/msh-yi' },
-  { label: 'Scholar', href: 'https://scholar.google.com/citations?user=d1w_uMAAAAAJ&hl=en' },
-  { label: 'ORCID', href: 'https://orcid.org/0000-0001-5691-4459' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/marcus-sak' },
-  { label: 'X', href: 'https://x.com/msh_yi' },
-  { label: 'Email', href: 'mailto:marcussa@mit.edu', title: 'marcussa@mit.edu' },
+  { label: 'github', href: 'https://github.com/msh-yi' },
+  { label: 'scholar', href: 'https://scholar.google.com/citations?user=d1w_uMAAAAAJ&hl=en' },
+  { label: 'orcid', href: 'https://orcid.org/0000-0001-5691-4459' },
+  { label: 'linkedin', href: 'https://www.linkedin.com/in/marcus-sak' },
+  { label: 'x', href: 'https://x.com/msh_yi' },
+  { label: 'email', href: 'mailto:marcussa@mit.edu', title: 'marcussa@mit.edu' },
 ]
 
 interface Slot { el: HTMLElement; left: number; width: number }
@@ -225,9 +225,9 @@ export default function Track({ children }: { children: ReactNode }) {
       {children}
 
       <nav className="corner corner-left" aria-label="Sections">
-        <a className="name" href="#hello" onClick={jump('hello')} data-shown={section !== 'hello' || undefined}>Marcus Sak</a>
+        <a className="name" href="#hello" onClick={jump('hello')} data-shown={section !== 'hello' || undefined}>marcus sak</a>
         <ul>
-          <li><a href="/about/">About</a></li>
+          <li><a href="/about/">about</a></li>
           {SECTIONS.map(s => (
             <li key={s.id}>
               <a href={`#${s.id}`} onClick={jump(s.id)} aria-current={section === s.id || undefined}>{s.label}</a>
@@ -238,7 +238,7 @@ export default function Track({ children }: { children: ReactNode }) {
 
       <nav className="corner corner-right" aria-label="Elsewhere" data-open={linksOpen || undefined}>
         <button type="button" aria-expanded={linksOpen} onClick={() => setLinksOpen(open => !open)}>
-          Links <span aria-hidden="true">{linksOpen ? '×' : '↗'}</span>
+          links <span aria-hidden="true">{linksOpen ? '×' : '↗'}</span>
         </button>
         <ul>
           {OUTSIDE.map(l => (
