@@ -199,7 +199,7 @@ body { margin: 0; }
 .site .block li:last-child { padding-bottom: 0; }
 .site .block h4 { font-size: 20px; font-stretch: 88%; line-height: 1.12; letter-spacing: -0.01em; }
 .site .block.big h4 { font-size: clamp(34px, 4vw, 58px); font-stretch: 80%; line-height: 0.98; letter-spacing: -0.025em; }
-.site .block h4 a { text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: #9a9a92; }
+.site .block li a { text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: #9a9a92; }
 .site .block li div p { margin-top: 4px; max-width: 44em; }
 .site .block .when { font-variant-numeric: tabular-nums; }
 

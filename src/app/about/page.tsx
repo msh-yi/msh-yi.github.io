@@ -14,53 +14,64 @@ export const metadata: Metadata = {
 
 interface Row { when?: string; title: ReactNode; lines?: ReactNode[] }
 
+const Out = ({ to, children }: { to: string; children: ReactNode }) => <a href={to} target="_blank" rel="noopener noreferrer">{children}</a>
+
+const MERCK = 'https://www.merck.com/'
+const JOURNALS: Record<string, string> = {
+  'ACS Catal.': 'https://pubs.acs.org/journal/accacs',
+  'Angew. Chem. Int. Ed.': 'https://onlinelibrary.wiley.com/journal/15213773',
+  'Chem. Rev.': 'https://pubs.acs.org/journal/chreay',
+  'J. Am. Chem. Soc.': 'https://pubs.acs.org/journal/jacsat',
+  Nature: 'https://www.nature.com/',
+}
+
 const TRAINING: Row[] = [
-  { when: 'Aug 2026–present', title: 'Massachusetts Institute of Technology', lines: [
+  { when: 'Aug 2026–present', title: <Out to="https://chemistry.mit.edu/">Massachusetts Institute of Technology</Out>, lines: [
     'Postdoctoral Researcher, Department of Chemistry', 'With Yogesh Surendranath',
     'Electric-Field-Promoted Asymmetric Brønsted Acid Catalysis'] },
   { when: 'Aug 2021–May 2026', title: 'Harvard University', lines: [
     'Ph.D., Department of Chemistry and Chemical Biology', 'With Eric N. Jacobsen',
     'Thesis: Enzymatic Principles in Selective Small-Molecule Catalysis'] },
   { when: '2017–2021', title: 'Yale University', lines: [
-    'B.S./M.S. in Chemistry, summa cum laude, Phi Beta Kappa', 'GPA 3.98/4.00'] },
+    <>B.S./M.S. in Chemistry, summa cum laude, <Out to="https://www.pbk.org/">Phi Beta Kappa</Out></>, 'GPA 3.98/4.00'] },
 ]
 
 const RESEARCH: Row[] = [
-  { when: 'Feb–Jun 2025', title: 'Merck & Co., Inc., Boston', lines: [
+  { when: 'Feb–Jun 2025', title: <><Out to={MERCK}>Merck &amp; Co., Inc.</Out>, Boston</>, lines: [
     'Visiting Scientist, Process R&D Enabling Technologies',
     'High-throughput and automated experimentation for combinatorial screening'] },
   { when: 'Jan 2018–May 2021', title: 'Yale University', lines: [
     'With Scott J. Miller', 'Peptide-catalyzed enantioselective reactions and associated mechanistic and computational studies'] },
-  { when: 'May–Jul 2019', title: 'Justus-Liebig-Universität Giessen', lines: [
+  { when: 'May–Jul 2019', title: <Out to="https://www.uni-giessen.de/en">Justus-Liebig-Universität Giessen</Out>, lines: [
     'With Peter R. Schreiner', 'Synthesis, computational studies, and matrix isolation of minimal mercaptocarbenes'] },
-  { when: 'Jun 2015–Jul 2016', title: 'National University of Singapore', lines: [
+  { when: 'Jun 2015–Jul 2016', title: <Out to="https://chemistry.nus.edu.sg/">National University of Singapore</Out>, lines: [
     'With Yixin Lu', 'Asymmetric phosphine catalysis of [3 + 2] and [3 + 3] cycloadditions'] },
 ]
 
 const IN_PROGRESS: Row[] = [
   { when: 'In preparation', title: 'Mechanistic Generality Enables Multiple Selectivity Control in Hydrogen-Bond-Donor-Catalysis Towards α-Aminophosphonates', lines: [
     <><strong>Marcus H. Sak</strong>, John Rezk, Maximilian Frank, Eric N. Jacobsen</>] },
-  { when: 'Submitted', title: <a href="https://doi.org/10.26434/chemrxiv.15005989/v1" target="_blank" rel="noopener noreferrer">Chemical Shift Prediction Beyond the Electronic Structure Limit</a>, lines: [
+  { when: 'Submitted', title: <Out to="https://doi.org/10.26434/chemrxiv.15005989/v1">Chemical Shift Prediction Beyond the Electronic Structure Limit</Out>, lines: [
     <>K. Adams, C. C. Wagen, J. Wolford, <strong>M. H. Sak</strong>, J. Saurí, Z. Feng, A. S. Bhadauria, M. A. Bailey, J. S. Downs, S. Z. Li, A. I. Liu, T. Smidt, R. S. Paton, R. Y. Liu, C. W. Coley, E. E. Kwan</>] },
 ]
 
 const TALKS: Row[] = [
-  { when: 'Jun 2026', title: 'Enzymatic Principles in Selective Small-Molecule Catalysis', lines: ['University of Copenhagen Special Seminar, Denmark'] },
-  { when: 'Dec 2025', title: 'Accelerating the Discovery of Cooperative Catalysis', lines: ['Merck & Co. Invited Lecture, Rahway, NJ'] },
-  { when: 'Jul 2025', title: 'Catalytic Principles in Phosphonium Dealkylation towards P-Stereogenic Compounds', lines: ['ACS DOC Graduate Research Symposium, San Diego, CA'] },
-  { when: 'Jun 2025', title: 'Catalytic Principles in Phosphonium Dealkylation towards P-Stereogenic Compounds', lines: ['Johnson & Johnson Graduate Research Symposium, San Diego, CA'] },
-  { when: 'Jan 2025', title: 'Accelerating the Discovery of Cooperative Catalysis', lines: ['Rowan Scientific Lecture Series, Boston, MA'] },
+  { when: 'Jun 2026', title: 'Enzymatic Principles in Selective Small-Molecule Catalysis', lines: [<><Out to="https://chem.ku.dk/">University of Copenhagen</Out> Special Seminar, Denmark</>] },
+  { when: 'Dec 2025', title: 'Accelerating the Discovery of Cooperative Catalysis', lines: [<><Out to={MERCK}>Merck &amp; Co.</Out> Invited Lecture, Rahway, NJ</>] },
+  { when: 'Jul 2025', title: 'Catalytic Principles in Phosphonium Dealkylation towards P-Stereogenic Compounds', lines: [<><Out to="https://www.organicdivision.org/grs/">ACS DOC Graduate Research Symposium</Out>, San Diego, CA</>] },
+  { when: 'Jun 2025', title: 'Catalytic Principles in Phosphonium Dealkylation towards P-Stereogenic Compounds', lines: [<><Out to="https://www.jnj.com/innovativemedicine/">Johnson &amp; Johnson</Out> Graduate Research Symposium, San Diego, CA</>] },
+  { when: 'Jan 2025', title: 'Accelerating the Discovery of Cooperative Catalysis', lines: [<><Out to="https://rowansci.com/">Rowan Scientific</Out> Lecture Series, Boston, MA</>] },
   { when: 'May 2023', title: 'Catalytic Enantioselective Arbuzov Reaction by Ion Pair Reorganization', lines: ['Harvard Chemistry & Chemical Biology Symposium, Cambridge, MA'] },
-  { when: '2015', title: 'Efficient data retrieval for large-scale smart city applications through applied Bayesian inference', lines: [
+  { when: '2015', title: <Out to="https://doi.org/10.1109/ISSNIP.2015.7106930">Efficient data retrieval for large-scale smart city applications through applied Bayesian inference</Out>, lines: [
     'IEEE International Conference on Intelligent Sensors, Sensor Networks, and Information Processing, Singapore (Best Paper Nomination)'] },
 ]
 
 const AWARDS: Row[] = [
-  { when: '2024–2026', title: 'Industry-Sponsored Research Fellowship', lines: ['Merck & Co., Inc.'] },
+  { when: '2024–2026', title: 'Industry-Sponsored Research Fellowship', lines: [<><Out to={MERCK}>Merck &amp; Co., Inc.</Out></>] },
   { when: '2023', title: 'Certificate of Distinction in Teaching', lines: ['Harvard University'] },
   { when: '2021', title: 'Exceptional Distinction in the Major', lines: ['Yale University, first award since 2015'] },
   { when: '2021', title: 'Werner Bergmann Prize for Outstanding Senior in Chemistry', lines: ['Yale University'] },
-  { when: '2019', title: 'DAAD Research Internship in Science and Engineering (RISE)', lines: ['German Academic Exchange Service'] },
+  { when: '2019', title: <Out to="https://www.daad.de/rise/">DAAD Research Internship in Science and Engineering (RISE)</Out>, lines: [<><Out to="https://www.daad.de/en/">German Academic Exchange Service</Out></>] },
 ]
 
 const TEACHING: Row[] = [
@@ -72,18 +83,18 @@ const TEACHING: Row[] = [
 
 const MENTORING: Row[] = [
   { when: '2025–2026', title: 'L. Thompson', lines: ['Graduate student'] },
-  { when: 'Jun–Oct 2025', title: 'Yichen Jiang', lines: ['Visiting undergraduate, Peking University'] },
-  { when: 'May–Aug 2025', title: 'Maximilian Frank', lines: ['Visiting Master’s student, LMU Munich'] },
+  { when: 'Jun–Oct 2025', title: 'Yichen Jiang', lines: [<>Visiting undergraduate, <Out to="https://english.pku.edu.cn/">Peking University</Out></>] },
+  { when: 'May–Aug 2025', title: 'Maximilian Frank', lines: [<>Visiting Master’s student, <Out to="https://www.lmu.de/en/">LMU Munich</Out></>] },
   { when: '2022–2025', title: 'John Rezk', lines: ['Graduate student'] },
   { when: '2022–2025', title: 'Frank Lee', lines: ['Harvard College undergraduate'] },
 ]
 
 const SERVICE: Row[] = [
-  { when: '2024–present', title: 'Journal of the American Chemical Society', lines: ['Peer reviewer (10 manuscripts)'] },
-  { when: '2024', title: 'Stereochemistry Gordon Research Seminar', lines: ['Chair: managed finances, applications, and speaker program'] },
-  { when: '2021–2022', title: <a href="https://prescientist.org/" target="_blank" rel="noopener noreferrer">Letters to a Pre-Scientist</a>, lines: [
+  { when: '2024–present', title: <Out to={JOURNALS['J. Am. Chem. Soc.']}>Journal of the American Chemical Society</Out>, lines: ['Peer reviewer (10 manuscripts)'] },
+  { when: '2024', title: <Out to="https://www.grc.org/stereochemistry-grs-conference/2024/">Stereochemistry Gordon Research Seminar</Out>, lines: ['Chair: managed finances, applications, and speaker program'] },
+  { when: '2021–2022', title: <Out to="https://prescientist.org/">Letters to a Pre-Scientist</Out>, lines: [
     'STEM Professional: exchanged letters with rural middle-schoolers about experiences in STEM'] },
-  { when: '2020', title: <a href="http://www.yalescientific.org/" target="_blank" rel="noopener noreferrer">Yale Scientific Magazine</a>, lines: [
+  { when: '2020', title: <Out to="http://www.yalescientific.org/">Yale Scientific Magazine</Out>, lines: [
     'Editor in Chief: headed editorial and business operations for a national popular science publication, and performed science demonstrations for local middle- and high-schoolers',
     'Previously Science Writer and Features Editor'] },
 ]
@@ -116,7 +127,7 @@ export default async function AboutPage() {
       title: <a href={`https://doi.org/${meta.doi}`} target="_blank" rel="noopener noreferrer" dangerouslySetInnerHTML={{ __html: meta.title }} />,
       lines: [
         <>{before}<strong>Marcus H. Sak</strong>{after}</>,
-        <><em>{meta.journal}</em> <strong>{meta.year}</strong>, <em>{meta.volume}</em>, {meta.pages}</>,
+        <><em>{meta.journal && JOURNALS[meta.journal] ? <Out to={JOURNALS[meta.journal]}>{meta.journal}</Out> : meta.journal}</em> <strong>{meta.year}</strong>, <em>{meta.volume}</em>, {meta.pages}</>,
       ],
     }
   })
