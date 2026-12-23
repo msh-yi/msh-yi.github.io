@@ -8,7 +8,7 @@ import { HORIZONTAL, REDUCED, mod, scroll } from './scroll'
 interface Slot { el: HTMLElement; left: number; width: number }
 
 // Wide screens: panels loop endlessly sideways, moved by wheel, drag, swipe or
-// arrow keys. Small screens: the same panels stack and scroll normally.
+// arrow keys. Small screens: the same panels stack, one per screen, and snap.
 export default function Track({ children }: { children: ReactNode }) {
   const stage = useRef<HTMLDivElement>(null)
   const goTo = useRef<(el: HTMLElement) => void>(() => {})
@@ -172,13 +172,37 @@ export default function Track({ children }: { children: ReactNode }) {
       }
     }
 
+    // Small screens: one cell per screen. The stylesheet does the snapping; here each
+    // cell is told how far off screen it is, so the fade follows the finger.
     const stacked = () => {
-      goTo.current = el => el.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth' })
-      const seen = new IntersectionObserver(entries => {
-        for (const e of entries) if (e.isIntersecting) enter(e.target as HTMLElement)
-      }, { rootMargin: '-55% 0px -44% 0px' })
-      panels.forEach(el => seen.observe(el))
-      return () => seen.disconnect()
+      const fade = () => {
+        const height = root.clientHeight
+        let most = -1, front = panels[0]
+        for (const el of panels) {
+          const top = el.offsetTop - root.scrollTop, size = el.offsetHeight
+          const seen = Math.max(0, Math.min(height, top + size) - Math.max(0, top)) / Math.min(height, size)
+          el.style.setProperty('--dim', (1 - Math.min(1, seen)).toFixed(3))
+          if (seen > most) { most = seen; front = el }
+        }
+        enter(front)
+      }
+      goTo.current = el => {
+        const far = Math.abs(el.offsetTop - root.scrollTop) > root.clientHeight * 2
+        el.scrollIntoView({ behavior: far || reduced.matches ? 'instant' : 'smooth' })
+      }
+      const hash = decodeURIComponent(location.hash.slice(1))
+      const linked = hash && document.getElementById(hash)?.closest<HTMLElement>('[data-panel]')
+      if (linked) linked.scrollIntoView({ behavior: 'instant' })
+      fade()
+      root.addEventListener('scroll', fade, { passive: true })
+      const resize = new ResizeObserver(fade)
+      resize.observe(root)
+      return () => {
+        root.removeEventListener('scroll', fade)
+        resize.disconnect()
+        panels.forEach(el => el.style.removeProperty('--dim'))
+        root.scrollTop = 0
+      }
     }
 
     root.dataset.live = ''

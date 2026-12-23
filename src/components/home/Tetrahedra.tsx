@@ -66,9 +66,11 @@ export default function Tetrahedra() {
     const ctx = canvas?.getContext('2d')
     if (!canvas || !ctx) return
     const reduced = window.matchMedia(REDUCED)
+    const track = canvas.closest('.track')
+    const scrolled = () => window.scrollY + (track?.scrollTop || 0)
     const pointer = { x: 0, y: 0, vx: 0, vy: 0, on: false }
     let pieces: Piece[] = []
-    let w = 0, h = 0, frame = 0, last = 0, lastX = scroll.x, lastY = window.scrollY
+    let w = 0, h = 0, frame = 0, last = 0, lastX = scroll.x, lastY = scrolled()
 
     const fill = () => {
       const small = w < 900
@@ -195,9 +197,11 @@ export default function Tetrahedra() {
       const steps = Math.min(3, Math.round((now - last) / (1000 / 60)))
       if (steps < 1) return
       last = now
-      let dx = scroll.x - lastX, dy = window.scrollY - lastY
+      let dx = scroll.x - lastX
+      const y = scrolled()
+      let dy = y - lastY
       lastX = scroll.x
-      lastY = window.scrollY
+      lastY = y
       // A jump straight to another place is not a scroll
       if (Math.abs(dx) > w) dx = 0
       if (Math.abs(dy) > h) dy = 0
