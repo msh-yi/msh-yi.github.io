@@ -133,9 +133,9 @@ export default function Tetrahedra() {
         if (pointer.on) {
           const px = p.x - pointer.x, py = p.y - pointer.y, d = Math.hypot(px, py) || 1
           if (d < reach) {
-            const push = (1 - d / reach) * 3.2
-            p.vx += (px / d) * push + pointer.vx * 0.02
-            p.vy += (py / d) * push + pointer.vy * 0.02
+            const push = (1 - d / reach) * 0.35
+            p.vx += (px / d) * push + pointer.vx * 0.006
+            p.vy += (py / d) * push + pointer.vy * 0.006
           }
         }
         const speed = Math.hypot(p.vx, p.vy)
