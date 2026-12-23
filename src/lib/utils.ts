@@ -28,16 +28,6 @@ export interface Post {
   content: string // Raw markdown
 }
 
-const categoryConfigs = {
-  publications: { color: '#d97706', label: 'publications' },
-  literature: { color: '#059669', label: 'literature' },
-  blog: { color: '#7c3aed', label: 'blog' }
-}
-
-export function getCategoryConfig(category: string) {
-  return categoryConfigs[category as keyof typeof categoryConfigs] || categoryConfigs.blog
-}
-
 export function formatDate(date: string | Date): string {
   return new Date(date).toLocaleDateString('en-US', {
     year: 'numeric',

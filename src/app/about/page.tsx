@@ -1,21 +1,170 @@
 // src/app/about/page.tsx
-import { Metadata } from 'next'
-import AboutContent from '@/components/AboutContent'
-import BenzeneBackground from '@/components/BenzeneBackground'
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { ReactNode } from 'react'
+import Corners from '@/components/home/Corners'
+import Tetrahedra from '@/components/home/Tetrahedra'
+import { getAllPosts } from '@/lib/posts'
 
 export const metadata: Metadata = {
   title: 'About | Marcus Sak',
-  description: 'Learn more about Marcus Sak, a chemistry researcher at Harvard University.',
+  description: 'About Marcus Sak, postdoc in physical electrochemistry at MIT, with a full CV.',
 }
 
-export default function AboutPage() {
+interface Row { when?: string; title: ReactNode; lines?: ReactNode[] }
+
+const TRAINING: Row[] = [
+  { when: 'Aug 2026–present', title: 'Massachusetts Institute of Technology', lines: [
+    'Postdoctoral Researcher, Department of Chemistry', 'With Yogesh Surendranath',
+    'Electric-Field-Promoted Asymmetric Brønsted Acid Catalysis'] },
+  { when: 'Aug 2021–May 2026', title: 'Harvard University', lines: [
+    'Ph.D., Department of Chemistry and Chemical Biology', 'With Eric N. Jacobsen',
+    'Thesis: Enzymatic Principles in Selective Small-Molecule Catalysis'] },
+  { when: '2017–2021', title: 'Yale University', lines: [
+    'B.S./M.S. in Chemistry, summa cum laude, Phi Beta Kappa', 'GPA 3.98/4.00'] },
+]
+
+const RESEARCH: Row[] = [
+  { when: 'Feb–Jun 2025', title: 'Merck & Co., Inc., Boston', lines: [
+    'Visiting Scientist, Process R&D Enabling Technologies',
+    'High-throughput and automated experimentation for combinatorial screening'] },
+  { when: 'Jan 2018–May 2021', title: 'Yale University', lines: [
+    'With Scott J. Miller', 'Peptide-catalyzed enantioselective reactions and associated mechanistic and computational studies'] },
+  { when: 'May–Jul 2019', title: 'Justus-Liebig-Universität Giessen', lines: [
+    'With Peter R. Schreiner', 'Synthesis, computational studies, and matrix isolation of minimal mercaptocarbenes'] },
+  { when: 'Jun 2015–Jul 2016', title: 'National University of Singapore', lines: [
+    'With Yixin Lu', 'Asymmetric phosphine catalysis of [3 + 2] and [3 + 3] cycloadditions'] },
+]
+
+const IN_PROGRESS: Row[] = [
+  { when: 'In preparation', title: 'Mechanistic Generality Enables Multiple Selectivity Control in Hydrogen-Bond-Donor-Catalysis Towards α-Aminophosphonates', lines: [
+    <><strong>Marcus H. Sak</strong>, John Rezk, Maximilian Frank, Eric N. Jacobsen</>] },
+  { when: 'Submitted', title: <a href="https://doi.org/10.26434/chemrxiv.15005989/v1" target="_blank" rel="noopener noreferrer">Chemical Shift Prediction Beyond the Electronic Structure Limit</a>, lines: [
+    <>K. Adams, C. C. Wagen, J. Wolford, <strong>M. H. Sak</strong>, J. Saurí, Z. Feng, A. S. Bhadauria, M. A. Bailey, J. S. Downs, S. Z. Li, A. I. Liu, T. Smidt, R. S. Paton, R. Y. Liu, C. W. Coley, E. E. Kwan</>] },
+]
+
+const TALKS: Row[] = [
+  { when: 'Jun 2026', title: 'Enzymatic Principles in Selective Small-Molecule Catalysis', lines: ['University of Copenhagen Special Seminar, Denmark'] },
+  { when: 'Dec 2025', title: 'Accelerating the Discovery of Cooperative Catalysis', lines: ['Merck & Co. Invited Lecture, Rahway, NJ'] },
+  { when: 'Jul 2025', title: 'Catalytic Principles in Phosphonium Dealkylation towards P-Stereogenic Compounds', lines: ['ACS DOC Graduate Research Symposium, San Diego, CA'] },
+  { when: 'Jun 2025', title: 'Catalytic Principles in Phosphonium Dealkylation towards P-Stereogenic Compounds', lines: ['Johnson & Johnson Graduate Research Symposium, San Diego, CA'] },
+  { when: 'Jan 2025', title: 'Accelerating the Discovery of Cooperative Catalysis', lines: ['Rowan Scientific Lecture Series, Boston, MA'] },
+  { when: 'May 2023', title: 'Catalytic Enantioselective Arbuzov Reaction by Ion Pair Reorganization', lines: ['Harvard Chemistry & Chemical Biology Symposium, Cambridge, MA'] },
+  { when: '2015', title: 'Efficient data retrieval for large-scale smart city applications through applied Bayesian inference', lines: [
+    'IEEE International Conference on Intelligent Sensors, Sensor Networks, and Information Processing, Singapore (Best Paper Nomination)'] },
+]
+
+const AWARDS: Row[] = [
+  { when: '2024–2026', title: 'Industry-Sponsored Research Fellowship', lines: ['Merck & Co., Inc.'] },
+  { when: '2023', title: 'Certificate of Distinction in Teaching', lines: ['Harvard University'] },
+  { when: '2021', title: 'Exceptional Distinction in the Major', lines: ['Yale University, first award since 2015'] },
+  { when: '2021', title: 'Werner Bergmann Prize for Outstanding Senior in Chemistry', lines: ['Yale University'] },
+  { when: '2019', title: 'DAAD Research Internship in Science and Engineering (RISE)', lines: ['German Academic Exchange Service'] },
+]
+
+const TEACHING: Row[] = [
+  { when: '2022–2023', title: 'Teaching Fellow, Harvard University', lines: [
+    'CHEM 105 (Advanced Organic Chemistry), CHEM 17 (Principles of Organic Chemistry), CHEM 20 (Organic Chemistry I)'] },
+  { when: '2018–2021', title: 'Quantitative Reasoning/Science Peer Tutor, Yale University', lines: [
+    'General Chemistry I/II, Organic Chemistry I, Physical Chemistry I/II'] },
+]
+
+const MENTORING: Row[] = [
+  { when: '2025–2026', title: 'L. Thompson', lines: ['Graduate student'] },
+  { when: 'Jun–Oct 2025', title: 'Yichen Jiang', lines: ['Visiting undergraduate, Peking University'] },
+  { when: 'May–Aug 2025', title: 'Maximilian Frank', lines: ['Visiting Master’s student, LMU Munich'] },
+  { when: '2022–2025', title: 'John Rezk', lines: ['Graduate student'] },
+  { when: '2022–2025', title: 'Frank Lee', lines: ['Harvard College undergraduate'] },
+]
+
+const SERVICE: Row[] = [
+  { when: '2024–present', title: 'Journal of the American Chemical Society', lines: ['Peer reviewer (10 manuscripts)'] },
+  { when: '2024', title: 'Stereochemistry Gordon Research Seminar', lines: ['Chair: managed finances, applications, and speaker program'] },
+  { when: '2021–2022', title: <a href="https://prescientist.org/" target="_blank" rel="noopener noreferrer">Letters to a Pre-Scientist</a>, lines: [
+    'STEM Professional: exchanged letters with rural middle-schoolers about experiences in STEM'] },
+  { when: '2020', title: <a href="http://www.yalescientific.org/" target="_blank" rel="noopener noreferrer">Yale Scientific Magazine</a>, lines: [
+    'Editor in Chief: headed editorial and business operations for a national popular science publication, and performed science demonstrations for local middle- and high-schoolers',
+    'Previously Science Writer and Features Editor'] },
+]
+
+function Block({ title, rows, big }: { title: string; rows: Row[]; big?: boolean }) {
   return (
-    <div className="relative bg-[#FEFCF3]">
-      {/* Optional: Add a subtle background pattern or keep it clean */}
-      <BenzeneBackground />
-      <div className="relative z-20">
-        <AboutContent />
+    <section className={`block ${big ? 'big' : ''}`}>
+      <h3 data-text><span>{title}</span></h3>
+      <ul>
+        {rows.map((r, i) => (
+          <li key={i}>
+            <p className="when">{r.when}</p>
+            <div>
+              <h4>{r.title}</h4>
+              {r.lines?.map((line, j) => <p key={j}>{line}</p>)}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+export default async function AboutPage() {
+  const papers = (await getAllPosts()).filter(p => p.meta.category === 'publications')
+  const published: Row[] = papers.map(({ meta }) => {
+    const [before, after] = (meta.authors || '').split('Marcus H. Sak')
+    return {
+      when: meta.year,
+      title: <a href={`https://doi.org/${meta.doi}`} target="_blank" rel="noopener noreferrer" dangerouslySetInnerHTML={{ __html: meta.title }} />,
+      lines: [
+        <>{before}<strong>Marcus H. Sak</strong>{after}</>,
+        <><em>{meta.journal}</em> <strong>{meta.year}</strong>, <em>{meta.volume}</em>, {meta.pages}</>,
+      ],
+    }
+  })
+
+  return (
+    <div className="site page" data-section="about">
+      <Tetrahedra />
+      <div className="about">
+        <header>
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
+          <img src="/images/headshot.webp" alt="Marcus Sak" width={900} height={900} />
+          <div className="story">
+            <h1 data-text><span>About</span></h1>
+            <p>
+              I’m a postdoc in physical electrochemistry at MIT, in the <a href="https://www.interphases.org/">Surendranath Lab</a>. I
+              received my PhD from <a href="https://chemistry.harvard.edu/">Harvard University</a>, where I worked in
+              the <a href="https://jacobsengroup.sites.fas.harvard.edu/">Jacobsen Group</a>.
+            </p>
+            <p>
+              My primary research interests in graduate school were the development of new catalytic reactions and understanding reaction
+              mechanisms. I applied physical and computational tools, including operando NMR and IR spectroscopy as well as quantum-chemical
+              computational modeling. I routinely use programming, data science tools, and mathematics to automate and enhance experimental
+              design and data analysis.
+            </p>
+            <p>
+              In addition to research, I enjoy writing about science for a general audience, and I’m interested in the sociology of scientific
+              research (see <Link href="/#blog">my blog posts</Link>). Also important for my happiness are <a href="https://bicarb.substack.com/">eating and making food</a>.
+            </p>
+            <p>
+              From 2017 to 2021 I was an undergraduate at Yale University, where I studied peptide-catalyzed reactions in
+              the <a href="https://millerlab.yale.edu/">Miller Group</a>. Prior to that I attended <a href="https://www.nushigh.edu.sg/">high school</a> in
+              Singapore after growing up in Penang, Malaysia.
+            </p>
+          </div>
+        </header>
+
+        <div className="cv" id="cv">
+          <h2 data-text><span>CV</span></h2>
+          <Block title="Training" rows={TRAINING} big />
+          <Block title="Research" rows={RESEARCH} />
+          <Block title="Publications" rows={[...IN_PROGRESS, ...published]} />
+          <Block title="Talks" rows={TALKS} />
+          <Block title="Fellowships and awards" rows={AWARDS} />
+          <Block title="Teaching" rows={TEACHING} />
+          <Block title="Mentoring" rows={MENTORING} />
+          <Block title="Service" rows={SERVICE} />
+        </div>
       </div>
+      <Corners section="about" />
     </div>
   )
 }

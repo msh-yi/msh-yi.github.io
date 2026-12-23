@@ -1,6 +1,6 @@
 # msh-yi.github.io
 
-Personal website of Marcus Sak, built with Next.js and Tailwind CSS and exported as a static site.
+Personal website of Marcus Sak, built with Next.js and exported as a static site.
 
 ## Development
 
@@ -13,10 +13,14 @@ npm run build  # static export to ./out
 
 ## Layout
 
-- `content/posts/`: posts as Markdown with front matter (`title`, `date`, `section`, `category`, and optionally `featuredImage`, `excerpt`, `pdfUrl`)
+- `content/posts/`: one Markdown file per item, with front matter: `title`, `date`, `category` (`publications`, `blog` or `literature`), and optionally `oneLiner`, `pdfUrl`, and for papers `authors`, `journal`, `year`, `volume`, `pages`, `doi`, `figure`, `figureAlt`, `abstract`
+- `src/app/page.tsx`: home page; `src/app/about/page.tsx`: About and CV text
+- `src/app/site.css`: all styles
+- `src/components/home/`: the sideways track, corner links, tetrahedra and item views
+- `scripts/render-slides.mjs`: turns the literature PDFs into slide images at build time (needs poppler)
 - `public/`: images, PDFs and embedded figures
-- `src/app/`: routes
-- `src/components/`, `src/lib/`: shared components and helpers
+
+`DRAFT=1 npm run build` marks items that still need a one-liner.
 
 ## Deployment
 

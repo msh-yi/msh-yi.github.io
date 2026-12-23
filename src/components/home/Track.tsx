@@ -2,22 +2,8 @@
 'use client'
 
 import { ReactNode, useCallback, useEffect, useRef, useState } from 'react'
+import Corners from './Corners'
 import { HORIZONTAL, REDUCED, mod, scroll } from './scroll'
-
-const SECTIONS = [
-  { id: 'publications', label: 'publications' },
-  { id: 'blog', label: 'blog' },
-  { id: 'literature', label: 'literature' },
-]
-
-const OUTSIDE = [
-  { label: 'github', href: 'https://github.com/msh-yi' },
-  { label: 'scholar', href: 'https://scholar.google.com/citations?user=d1w_uMAAAAAJ&hl=en' },
-  { label: 'orcid', href: 'https://orcid.org/0000-0001-5691-4459' },
-  { label: 'linkedin', href: 'https://www.linkedin.com/in/marcus-sak' },
-  { label: 'x', href: 'https://x.com/msh_yi' },
-  { label: 'email', href: 'mailto:marcussa@mit.edu', title: 'marcussa@mit.edu' },
-]
 
 interface Slot { el: HTMLElement; left: number; width: number }
 
@@ -27,7 +13,6 @@ export default function Track({ children }: { children: ReactNode }) {
   const stage = useRef<HTMLDivElement>(null)
   const goTo = useRef<(el: HTMLElement) => void>(() => {})
   const [section, setSection] = useState('hello')
-  const [linksOpen, setLinksOpen] = useState(false)
 
   useEffect(() => {
     const root = stage.current
@@ -85,8 +70,7 @@ export default function Track({ children }: { children: ReactNode }) {
         const before = scroll.x
         scroll.x += (target - scroll.x) * (reduced.matches ? 1 : 0.1)
         if (Math.abs(target - scroll.x) < 0.05) scroll.x = target
-        scroll.velocity = scroll.x - before
-        if (scroll.velocity !== 0) render()
+        if (scroll.x !== before) render()
         frame = requestAnimationFrame(tick)
       }
 
@@ -182,7 +166,7 @@ export default function Track({ children }: { children: ReactNode }) {
         off.abort()
         delete root.dataset.sideways
         panels.forEach(el => { el.style.transform = ''; el.style.removeProperty('--away') })
-        scroll.x = scroll.velocity = 0
+        scroll.x = 0
       }
     }
 
@@ -192,18 +176,7 @@ export default function Track({ children }: { children: ReactNode }) {
         for (const e of entries) if (e.isIntersecting) setSection((e.target as HTMLElement).dataset.panel || 'hello')
       }, { rootMargin: '-45% 0px -50% 0px' })
       panels.forEach(el => seen.observe(el))
-      let last = window.scrollY
-      const onScroll = () => {
-        scroll.velocity = (window.scrollY - last) / 4
-        scroll.x = last = window.scrollY
-      }
-      const calm = setInterval(() => { scroll.velocity *= 0.5 }, 120)
-      window.addEventListener('scroll', onScroll, { passive: true })
-      return () => {
-        seen.disconnect()
-        clearInterval(calm)
-        window.removeEventListener('scroll', onScroll)
-      }
+      return () => seen.disconnect()
     }
 
     let stop = wide.matches ? sideways() : stacked()
@@ -221,35 +194,9 @@ export default function Track({ children }: { children: ReactNode }) {
   }, [])
 
   return (
-    <div ref={stage} className="home" data-section={section}>
+    <div ref={stage} className="site track" data-section={section}>
       {children}
-
-      <nav className="corner corner-left" aria-label="Sections">
-        <a className="name" href="#hello" onClick={jump('hello')} data-shown={section !== 'hello' || undefined}>marcus sak</a>
-        <ul>
-          <li><a href="/about/">about</a></li>
-          {SECTIONS.map(s => (
-            <li key={s.id}>
-              <a href={`#${s.id}`} onClick={jump(s.id)} aria-current={section === s.id || undefined}>{s.label}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <nav className="corner corner-right" aria-label="Elsewhere" data-open={linksOpen || undefined}>
-        <button type="button" aria-expanded={linksOpen} onClick={() => setLinksOpen(open => !open)}>
-          links <span aria-hidden="true">{linksOpen ? '×' : '↗'}</span>
-        </button>
-        <ul>
-          {OUTSIDE.map(l => (
-            <li key={l.label}>
-              <a href={l.href} title={l.title} target={l.title ? undefined : '_blank'} rel="noopener noreferrer">
-                {l.label} <span aria-hidden="true">↗</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <Corners section={section} jump={jump} />
     </div>
   )
 }
