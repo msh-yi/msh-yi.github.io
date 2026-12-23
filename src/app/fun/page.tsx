@@ -1,20 +1,10 @@
 // src/app/fun/page.tsx
-import type { Metadata } from 'next'
-import Corners from '@/components/home/Corners'
-import { FunWord } from '@/components/home/Fun'
-import Tetrahedra from '@/components/home/Tetrahedra'
-
-export const metadata: Metadata = { title: 'Fun | Marcus Sak' }
-
-export default function FunPage() {
+// Old address, kept so existing links still work.
+export default function MovedPage() {
   return (
-    <div className="site page" data-section="fun">
-      <Tetrahedra />
-      <div className="fun">
-        <h1 aria-label="Fun"><FunWord /></h1>
-        <p>Nothing here yet.</p>
-      </div>
-      <Corners section="fun" />
-    </div>
+    <>
+      <meta httpEquiv="refresh" content="0;url=https://bicarb.substack.com" />
+      <p className="moved">This page has moved <a href="https://bicarb.substack.com">here</a>.</p>
+    </>
   )
 }

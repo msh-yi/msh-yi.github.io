@@ -7,12 +7,16 @@ import { REDUCED, clamp, scroll } from './scroll'
 // Pale tetrahedral centres drifting behind the page. They sit on the page, so
 // scrolling carries them along until the edge of the window catches them and
 // sweeps them into the next panel. The cursor drives them away.
-// Each has four different arms, so half are mirror images of the other half.
+// Each has four different arms, so half are mirror images of the other half:
+// a racemate. Tapping one passes two arms through each other, which inverts it.
 type V = [number, number, number]
 const TINTS: V[] = [[196, 212, 255], [255, 226, 158], [255, 199, 186], [178, 234, 211]]
 const DIRECTIONS: V[] = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]].map(v => v.map(n => n / Math.sqrt(3)) as V)
 const THICK = 0.2 // half the width of an arm, as a share of its length
 const EASE = 0.022 // how quickly a push wears off
+const FLIP = 32 // frames an inversion takes
+// Flattening along this line swaps the first two arms, which is the other hand.
+const MIRROR: V = [0, Math.SQRT1_2, Math.SQRT1_2]
 
 const cross = (a: V, b: V): V => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
 const unit = (v: V): V => { const n = Math.hypot(...v); return [v[0] / n, v[1] / n, v[2] / n] }
@@ -41,6 +45,7 @@ interface Piece {
   heading: number; wait: number; tints: V[]
   swept: number // how far the edge of the window has pushed it
   axis: V; turn: number[]
+  right: boolean; flip: number // which hand, and frames left of an inversion
 }
 
 function rotation([x, y, z]: V, angle: number) {
@@ -55,10 +60,30 @@ const multiply = (a: number[], b: number[]) =>
   a.map((_, i) => { const r = i - (i % 3), c = i % 3; return a[r] * b[c] + a[r + 1] * b[c + 3] + a[r + 2] * b[c + 6] })
 const apply = (m: number[], v: V): V =>
   [m[0] * v[0] + m[1] * v[1] + m[2] * v[2], m[3] * v[0] + m[4] * v[1] + m[5] * v[2], m[6] * v[0] + m[7] * v[1] + m[8] * v[2]]
+const stretch = (v: V, by: number): V => {
+  const d = (v[0] * MIRROR[0] + v[1] * MIRROR[1] + v[2] * MIRROR[2]) * (by - 1)
+  return v.map((n, i) => n + MIRROR[i] * d) as V
+}
 const randomAxis = (): V => unit([Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5])
+
+// Tapping a big shape bounces it and hurries it on to another colour.
+function shapeAt(x: number, y: number) {
+  return Array.from(document.querySelectorAll<HTMLElement>('.panel[data-near] .shape i')).reverse().find(el => {
+    const b = el.getBoundingClientRect()
+    return Math.hypot((x - b.left) / b.width - 0.5, (y - b.top) / b.height - 0.5) < 0.5
+  })
+}
+function hurry(shape: HTMLElement, still: boolean) {
+  const drift = shape.getAnimations().find(a => a instanceof CSSAnimation)
+  if (!drift || drift.playbackRate !== 1) return
+  drift.playbackRate = 70
+  setTimeout(() => { drift.playbackRate = 1 }, 800)
+  if (!still) shape.animate({ scale: ['1', '1.05', '0.98', '1'] }, { duration: 700, easing: 'ease-out' })
+}
 
 export default function Tetrahedra() {
   const ref = useRef<HTMLCanvasElement>(null)
+  const tag = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
     const canvas = ref.current
@@ -66,6 +91,7 @@ export default function Tetrahedra() {
     if (!canvas || !ctx) return
     const reduced = window.matchMedia(REDUCED)
     const scrolled = () => window.scrollY + scroll.y
+    let tagged: Piece | null = null, hide = 0
     const pointer = { x: 0, y: 0, vx: 0, vy: 0, on: false }
     let pieces: Piece[] = []
     let w = 0, h = 0, frame = 0, last = 0, lastX = scroll.x, lastY = scrolled()
@@ -79,7 +105,7 @@ export default function Tetrahedra() {
         const heading = Math.random() * Math.PI * 2
         const piece: Piece = {
           x: r + Math.random() * (w - 2 * r), y: r + Math.random() * (h - 2 * r), vx: 0, vy: 0, r,
-          heading, wait: 0, swept: 0, tints: i % 2 ? [b, a, c, d] : [a, b, c, d],
+          heading, wait: 0, swept: 0, flip: 0, right: i % 2 === 0, tints: i % 2 ? [b, a, c, d] : [a, b, c, d],
           axis: randomAxis(), turn: rotation(randomAxis(), Math.random() * 6),
         }
         // On the first panel they spill out from behind the big circle.
@@ -141,6 +167,7 @@ export default function Tetrahedra() {
           p.swept = 0
         }
 
+        if (p.flip && !--p.flip) p.tints = [p.tints[1], p.tints[0], p.tints[2], p.tints[3]]
         p.turn = multiply(rotation(p.axis, 0.004 + Math.min(speed, 12) * 0.006), p.turn)
       }
 
@@ -171,23 +198,76 @@ export default function Tetrahedra() {
       ctx.globalAlpha = 0.72
       for (const p of pieces) {
         if (p.wait > 0) continue
-        const bars = BARS.map((bar, i) => ({ bar, tint: p.tints[i], z: apply(p.turn, bar.d)[2] })).sort((a, b) => a.z - b.z)
+        // While inverting, squashed flat and out the other side
+        const squash = p.flip ? Math.cos(Math.PI * (1 - p.flip / FLIP)) || 0.01 : 1
+        const place = (v: V) => apply(p.turn, squash === 1 ? v : stretch(v, squash))
+        const bars = BARS.map((bar, i) => ({ bar, tint: p.tints[i], z: place(bar.d)[2] })).sort((a, b) => a.z - b.z)
         for (const { bar, tint } of bars) {
           for (const face of bar.faces) {
-            const n = apply(p.turn, face.normal)
+            const n = apply(p.turn, squash === 1 ? face.normal : unit(stretch(face.normal, 1 / squash)))
             if (n[2] <= 0) continue
             // Light from the upper left
             const light = 0.9 + 0.12 * (-n[0] * 0.5 - n[1] * 0.7 + n[2] * 0.4)
             ctx.fillStyle = `rgb(${tint.map(c => Math.min(255, Math.round(c * light))).join(' ')})`
             ctx.beginPath()
             for (const corner of face.corners) {
-              const [x, y] = apply(p.turn, corner)
+              const [x, y] = place(corner)
               ctx.lineTo(p.x + x * p.r, p.y + y * p.r)
             }
             ctx.fill()
           }
         }
       }
+    }
+
+    const follow = () => {
+      const el = tag.current
+      if (!tagged || !el) return
+      const x = clamp(tagged.x + tagged.r, 8, w - el.offsetWidth - 8), y = clamp(tagged.y - tagged.r - 22, 8, h - 34)
+      el.style.transform = `translate(${x}px, ${y}px)`
+    }
+
+    const invert = (p: Piece) => {
+      if (p.flip) return
+      p.right = !p.right
+      if (reduced.matches) p.tints = [p.tints[1], p.tints[0], p.tints[2], p.tints[3]]
+      else p.flip = FLIP
+      const right = pieces.filter(q => q.right).length
+      const ee = Math.round(Math.abs(2 * right / pieces.length - 1) * 100)
+      const el = tag.current
+      if (el) {
+        el.textContent = `(${p.right ? 'R' : 'S'}) · ${ee ? `${ee}% ee` : 'racemic'}`
+        el.dataset.on = ''
+        tagged = p
+        clearTimeout(hide)
+        hide = window.setTimeout(() => { delete el.dataset.on }, ee === 100 ? 4000 : 1800)
+      }
+      // All one hand: worth a little celebration
+      if (ee === 100) {
+        for (const q of pieces) {
+          const way = Math.random() * Math.PI * 2
+          q.vx += Math.cos(way) * 22
+          q.vy += Math.sin(way) * 22
+        }
+      }
+      if (reduced.matches) paint()
+      follow()
+    }
+
+    const tap = (e: MouseEvent) => {
+      if ((e.target as Element).closest('a, button, nav, dialog, input') || window.getSelection()?.toString()) return
+      const x = e.clientX, y = e.clientY
+      let nearest: Piece | null = null, gap = 110
+      for (const p of pieces) {
+        const d = Math.hypot(p.x - x, p.y - y) - p.r
+        // Not one that is out of sight behind a picture or a big shape
+        if (p.wait || d >= gap || document.elementFromPoint(p.x, p.y)?.tagName === 'IMG' || shapeAt(p.x, p.y)) continue
+        gap = d
+        nearest = p
+      }
+      const shape = shapeAt(x, y)
+      if (shape && gap > 12) hurry(shape, reduced.matches)
+      else if (nearest) invert(nearest)
     }
 
     const tick = (now: number) => {
@@ -206,6 +286,7 @@ export default function Tetrahedra() {
       if (document.querySelector('dialog[open]')) return
       for (let i = 0; i < steps; i++) step(dx / steps, dy / steps)
       paint()
+      follow()
     }
 
     const resize = () => {
@@ -240,6 +321,7 @@ export default function Tetrahedra() {
 
     start()
     window.addEventListener('resize', resize)
+    window.addEventListener('click', tap)
     window.addEventListener('pointermove', move)
     window.addEventListener('pointerdown', move)
     window.addEventListener('pointerup', leave)
@@ -248,7 +330,9 @@ export default function Tetrahedra() {
     reduced.addEventListener('change', start)
     return () => {
       cancelAnimationFrame(frame)
+      clearTimeout(hide)
       window.removeEventListener('resize', resize)
+      window.removeEventListener('click', tap)
       window.removeEventListener('pointermove', move)
       window.removeEventListener('pointerdown', move)
       window.removeEventListener('pointerup', leave)
@@ -258,5 +342,10 @@ export default function Tetrahedra() {
     }
   }, [])
 
-  return <canvas ref={ref} aria-hidden="true" className="bg" />
+  return (
+    <>
+      <canvas ref={ref} aria-hidden="true" className="bg" />
+      <span ref={tag} aria-hidden="true" className="ee" />
+    </>
+  )
 }

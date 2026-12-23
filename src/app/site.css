@@ -85,19 +85,30 @@ body { margin: 0; }
     0 0 0 calc(2.7 * var(--g)) #fff,
     0 0 0 calc(3.2 * var(--g)) var(--c);
 }
-.site .shape i { position: absolute; display: block; width: calc(var(--w) * var(--u)); height: calc(var(--h, var(--w)) * var(--u)); top: calc(var(--t) * var(--u)); left: calc(var(--x) + var(--l, 0) * var(--u)); border-radius: 50%; }
+.site .shape i { position: absolute; display: block; width: calc(var(--w) * var(--u)); height: calc(var(--h, var(--w)) * var(--u)); top: calc(var(--t) * var(--u)); left: calc(var(--x) + var(--l, 0) * var(--u)); border-radius: 50%; --c: currentColor; animation: drift 160s calc(var(--from) * -20s) steps(60) infinite; }
+/* Each shape starts at its own colour, --from, and drifts through the rest, 20 seconds apiece */
+@keyframes drift {
+  from, to { color: #ffc226; }
+  12.5% { color: #ff6b4a; }
+  25% { color: #f58ab8; }
+  37.5% { color: #b095f5; }
+  50% { color: #7fa6ff; }
+  62.5% { color: #4cc3d6; }
+  75% { color: #35c98b; }
+  87.5% { color: #a9cf4a; }
+}
 .site .shape-hello { --u: min(1vh, 0.6vw); --x: calc(100% - 6vw); }
-.site .shape-hello i:first-child { --c: var(--yellow); --w: 56; --t: -9; --l: -60; }
-.site .shape-hello i:last-child { --c: var(--coral); --w: 22; --t: 41; --l: -76.6; }
+.site .shape-hello i:first-child { --from: 0; --w: 56; --t: -9; --l: -60; }
+.site .shape-hello i:last-child { --from: 1; --w: 22; --t: 41; --l: -76.6; }
 .site .shape-publications { --x: 14%; }
-.site .shape-publications i:first-child { --c: var(--blue); --w: 68; --t: 9; }
-.site .shape-publications i:last-child { --c: var(--yellow); --w: 18; --t: 32; --l: 76; }
+.site .shape-publications i:first-child { --from: 4; --w: 68; --t: 9; }
+.site .shape-publications i:last-child { --from: 0; --w: 18; --t: 32; --l: 76; }
 .site .shape-blog { --x: 16%; }
-.site .shape-blog i:first-child { --c: var(--coral); --w: 35; --h: 70; --t: 8; border-radius: 100vmax 0 0 100vmax; }
-.site .shape-blog i:last-child { --c: var(--yellow); --w: 31; --t: 47; --l: 43.4; border-radius: 0 0 100% 0; }
+.site .shape-blog i:first-child { --from: 1; --w: 35; --h: 70; --t: 8; border-radius: 100vmax 0 0 100vmax; }
+.site .shape-blog i:last-child { --from: 0; --w: 31; --t: 47; --l: 43.4; border-radius: 0 0 100% 0; }
 .site .shape-literature { --x: 24%; }
-.site .shape-literature i:first-child { --c: var(--mint); --w: 50; --t: 6; border-radius: 0 100% 0 0; }
-.site .shape-literature i:last-child { --c: var(--blue); --w: 24; --t: 32; --l: -32.4; border-radius: 100% 0 0 0; }
+.site .shape-literature i:first-child { --from: 6; --w: 50; --t: 6; border-radius: 0 100% 0 0; }
+.site .shape-literature i:last-child { --from: 4; --w: 24; --t: 32; --l: -32.4; border-radius: 100% 0 0 0; }
 
 /* Figures */
 .site .figure img { display: block; width: 100%; height: auto; max-height: 62vh; object-fit: contain; }
@@ -107,32 +118,17 @@ body { margin: 0; }
 .site .corner a { text-decoration: none; transition: color 0.15s; }
 .site .corner [aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 
-/* Fun gets its own lettering, and wiggles when pointed at */
-.site .fun-word { font-family: 'Chango', 'Arial Black', sans-serif; letter-spacing: 0.02em; }
-.site .fun-word i { display: inline-block; font-style: normal; transform: translateY(var(--y)) rotate(var(--r)); }
-.site .fun-word i:nth-child(1) { --y: 0.06em; --r: -9deg; }
-.site .fun-word i:nth-child(2) { --y: -0.08em; --r: 5deg; }
-.site .fun-word i:nth-child(3) { --y: 0.03em; --r: -6deg; }
-.site .corner .fun-link a { display: flex; align-items: center; gap: 4px; width: fit-content; color: var(--hot); white-space: nowrap; }
-.site .fun-link .fun-word { font-size: 1.2em; line-height: 1; }
-.site .loop-arrow { flex: none; width: 1.75em; height: 1.4em; overflow: visible; }
-.site .fun-link [aria-current] .loop-arrow { display: none; }
+/* Fun has an arrow that loops, and redraws itself when pointed at */
+.site .corner .fun-link a { display: flex; align-items: center; gap: 5px; width: fit-content; }
+.site .fun-link svg { flex: none; width: 1.8em; height: 1.4em; overflow: visible; color: var(--hot); }
 @media (prefers-reduced-motion: no-preference) {
-  .site .fun-link a:is(:hover, :focus-visible) i { animation: hop 0.5s ease-in-out infinite alternate; }
-  .site .fun-link a:is(:hover, :focus-visible) i:nth-child(2) { animation-delay: -0.25s; }
-  .site .fun-link a:is(:hover, :focus-visible) i:nth-child(3) { animation-delay: -0.5s; }
   .site .fun-link a:is(:hover, :focus-visible) path { stroke-dasharray: 60; animation: draw 0.7s ease-out; }
 }
-@keyframes hop { to { transform: translateY(calc(var(--y) - 0.22em)) rotate(calc(var(--r) * -1)); } }
 @keyframes draw { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
 
-/* The fun page */
-.site .fun { position: relative; padding: 16vh var(--gutter) 0; }
-.site .fun h1 { font-size: clamp(110px, 27vw, 440px); font-weight: 400; font-stretch: 100%; line-height: 0.95; }
-.site .fun h1 i:nth-child(1) { color: var(--coral); }
-.site .fun h1 i:nth-child(2) { color: var(--blue); }
-.site .fun h1 i:nth-child(3) { color: var(--yellow); }
-.site .fun p { margin-top: 1.6em; font-size: clamp(17px, 1.5vw, 25px); }
+/* Tapping a tetrahedral centre inverts it; this tag beside it says what is left */
+.site .ee { position: fixed; z-index: 8; left: 0; top: 0; padding: 3px 9px; border: 1.5px solid var(--ink); border-radius: 99px; background: var(--paper); font-size: 13px; line-height: 1.4; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.35s; }
+.site .ee[data-on] { opacity: 1; transition-duration: 0.1s; }
 
 /* One item in full: in a sheet on the home page, or on a page of its own */
 .site .sheet { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--paper); color: var(--ink); overscroll-behavior: contain; }
@@ -294,7 +290,7 @@ body { margin: 0; }
   /* No room beside the other links on a phone, so fun sits above the last one */
   @media (max-width: 520px) {
     .site .corner-left ul { position: relative; width: fit-content; }
-    .site .fun-link { position: absolute; right: 0; bottom: calc(100% - 6px); }
+    .site .fun-link { position: absolute; right: 0; bottom: calc(100% - 9px); }
     .site .corner .fun-link a { padding: 6px 0 6px 12px; }
   }
   .site .corner-right { right: var(--gutter); z-index: 11; display: flex; align-items: center; }
