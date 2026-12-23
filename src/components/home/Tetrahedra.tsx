@@ -3,12 +3,14 @@
 
 import { useEffect, useRef } from 'react'
 import { REDUCED, clamp, scroll } from './scroll'
+import { drawVoltammogram } from './voltammogram'
 
 // Pale tetrahedral centres drifting behind the page. They sit on the page, so
 // scrolling carries them along until the edge of the window catches them and
 // sweeps them into the next panel. The cursor drives them away.
 // Each has four different arms, so half are mirror images of the other half:
 // a racemate. Tapping one passes two arms through each other, which inverts it.
+// Behind the CV they turn into the other kind of CV.
 type V = [number, number, number]
 const TINTS: V[] = [[196, 212, 255], [255, 226, 158], [255, 199, 186], [178, 234, 211]]
 const DIRECTIONS: V[] = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]].map(v => v.map(n => n / Math.sqrt(3)) as V)
@@ -46,6 +48,8 @@ interface Piece {
   swept: number // how far the edge of the window has pushed it
   axis: V; turn: number[]
   right: boolean; flip: number // which hand, and frames left of an inversion
+  form: number // 0 a tetrahedral centre, 1 a voltammogram
+  lossy: boolean; loss: number; age: number // for voltammograms
 }
 
 function rotation([x, y, z]: V, angle: number) {
@@ -91,6 +95,8 @@ export default function Tetrahedra() {
     if (!canvas || !ctx) return
     const reduced = window.matchMedia(REDUCED)
     const scrolled = () => window.scrollY + scroll.y
+    const cv = document.getElementById('cv')
+    const inCv = (p: Piece) => cv !== null && p.y > cv.getBoundingClientRect().top
     let tagged: Piece | null = null, hide = 0
     const pointer = { x: 0, y: 0, vx: 0, vy: 0, on: false }
     let pieces: Piece[] = []
@@ -105,7 +111,7 @@ export default function Tetrahedra() {
         const heading = Math.random() * Math.PI * 2
         const piece: Piece = {
           x: r + Math.random() * (w - 2 * r), y: r + Math.random() * (h - 2 * r), vx: 0, vy: 0, r,
-          heading, wait: 0, swept: 0, flip: 0, right: i % 2 === 0, tints: i % 2 ? [b, a, c, d] : [a, b, c, d],
+          heading, wait: 0, swept: 0, flip: 0, form: 0, lossy: false, loss: 0, age: Math.floor(Math.random() * 900), right: i % 2 === 0, tints: i % 2 ? [b, a, c, d] : [a, b, c, d],
           axis: randomAxis(), turn: rotation(randomAxis(), Math.random() * 6),
         }
         // On the first panel they spill out from behind the big circle.
@@ -125,6 +131,9 @@ export default function Tetrahedra() {
       const reach = w < 900 ? 100 : 170
       for (const p of pieces) {
         if (p.wait > 0) { p.wait--; continue }
+        p.age++
+        p.form = clamp(p.form + (inCv(p) ? 0.06 : -0.06), 0, 1)
+        p.loss = clamp(p.loss + (p.lossy ? 0.04 : -0.04), 0, 1)
         // Ease back to a slow drift after any push
         p.heading += (Math.random() - 0.5) * 0.06
         p.vx += (Math.cos(p.heading) * 0.35 - p.vx) * EASE
@@ -196,8 +205,11 @@ export default function Tetrahedra() {
     const paint = () => {
       ctx.clearRect(0, 0, w, h)
       ctx.globalAlpha = 0.72
-      for (const p of pieces) {
+      for (const [n, p] of pieces.entries()) {
         if (p.wait > 0) continue
+        // Shrinks away as one thing and pops up as the other
+        const size = p.r * Math.abs(2 * p.form - 1)
+        if (p.form > 0.5) { drawVoltammogram(ctx, p.x, p.y, size, TINTS[n % 4], p.loss, p.age); continue }
         // While inverting, squashed flat and out the other side
         const squash = p.flip ? Math.cos(Math.PI * (1 - p.flip / FLIP)) || 0.01 : 1
         const place = (v: V) => apply(p.turn, squash === 1 ? v : stretch(v, squash))
@@ -212,7 +224,7 @@ export default function Tetrahedra() {
             ctx.beginPath()
             for (const corner of face.corners) {
               const [x, y] = place(corner)
-              ctx.lineTo(p.x + x * p.r, p.y + y * p.r)
+              ctx.lineTo(p.x + x * size, p.y + y * size)
             }
             ctx.fill()
           }
@@ -227,6 +239,17 @@ export default function Tetrahedra() {
       el.style.transform = `translate(${x}px, ${y}px)`
     }
 
+    const say = (p: Piece, text: string, time = 1800) => {
+      const el = tag.current
+      if (!el) return
+      el.textContent = text
+      el.dataset.on = ''
+      tagged = p
+      clearTimeout(hide)
+      hide = window.setTimeout(() => { delete el.dataset.on }, time)
+      follow()
+    }
+
     const invert = (p: Piece) => {
       if (p.flip) return
       p.right = !p.right
@@ -234,14 +257,7 @@ export default function Tetrahedra() {
       else p.flip = FLIP
       const right = pieces.filter(q => q.right).length
       const ee = Math.round(Math.abs(2 * right / pieces.length - 1) * 100)
-      const el = tag.current
-      if (el) {
-        el.textContent = `(${p.right ? 'R' : 'S'}) · ${ee ? `${ee}% ee` : 'racemic'}`
-        el.dataset.on = ''
-        tagged = p
-        clearTimeout(hide)
-        hide = window.setTimeout(() => { delete el.dataset.on }, ee === 100 ? 4000 : 1800)
-      }
+      say(p, `(${p.right ? 'R' : 'S'}) · ${ee ? `${ee}% ee` : 'racemic'}`, ee === 100 ? 4000 : 1800)
       // All one hand: worth a little celebration
       if (ee === 100) {
         for (const q of pieces) {
@@ -251,7 +267,13 @@ export default function Tetrahedra() {
         }
       }
       if (reduced.matches) paint()
-      follow()
+    }
+
+    // The product starts, or stops, reacting away before the return sweep
+    const react = (p: Piece) => {
+      p.lossy = !p.lossy
+      say(p, p.lossy ? 'irreversible' : 'reversible')
+      if (reduced.matches) { p.loss = Number(p.lossy); paint() }
     }
 
     const tap = (e: MouseEvent) => {
@@ -267,7 +289,7 @@ export default function Tetrahedra() {
       }
       const shape = shapeAt(x, y)
       if (shape && gap > 12) hurry(shape, reduced.matches)
-      else if (nearest) invert(nearest)
+      else if (nearest) (nearest.form > 0.5 ? react : invert)(nearest)
     }
 
     const tick = (now: number) => {
@@ -289,6 +311,13 @@ export default function Tetrahedra() {
       follow()
     }
 
+    // Without the animation, scrolling still has to change what is drawn
+    const settle = () => {
+      if (!reduced.matches || !cv) return
+      for (const p of pieces) p.form = Number(inCv(p))
+      paint()
+    }
+
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
       const first = !w
@@ -300,6 +329,7 @@ export default function Tetrahedra() {
       if (first) fill()
       for (const p of pieces) { p.x = clamp(p.x, p.r, w - p.r); p.y = clamp(p.y, p.r, h - p.r) }
       paint()
+      settle()
     }
     const start = () => {
       cancelAnimationFrame(frame)
@@ -322,6 +352,7 @@ export default function Tetrahedra() {
     start()
     window.addEventListener('resize', resize)
     window.addEventListener('click', tap)
+    window.addEventListener('scroll', settle, { passive: true })
     window.addEventListener('pointermove', move)
     window.addEventListener('pointerdown', move)
     window.addEventListener('pointerup', leave)
@@ -333,6 +364,7 @@ export default function Tetrahedra() {
       clearTimeout(hide)
       window.removeEventListener('resize', resize)
       window.removeEventListener('click', tap)
+      window.removeEventListener('scroll', settle)
       window.removeEventListener('pointermove', move)
       window.removeEventListener('pointerdown', move)
       window.removeEventListener('pointerup', leave)

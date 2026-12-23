@@ -257,6 +257,7 @@ export default function Track({ children }: { children: ReactNode }) {
       })
 
       root.dataset.live = ''
+      measure() // so a key or click that beats the observer finds the cells
       resize.observe(root)
       panels.forEach(el => resize.observe(el))
       frame = requestAnimationFrame(tick)

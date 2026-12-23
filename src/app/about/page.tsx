@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ReactNode } from 'react'
 import Corners from '@/components/home/Corners'
+import CvHint from '@/components/home/CvHint'
 import Tetrahedra from '@/components/home/Tetrahedra'
 import { getAllPosts } from '@/lib/posts'
 
@@ -164,6 +165,7 @@ export default async function AboutPage() {
           <Block title="Service" rows={SERVICE} />
         </div>
       </div>
+      <CvHint />
       <Corners section="about" />
     </div>
   )
