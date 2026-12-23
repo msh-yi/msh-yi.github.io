@@ -2,6 +2,7 @@
 'use client'
 
 import { MouseEvent, useState } from 'react'
+import { FunWord, LoopArrow } from './Fun'
 
 const SECTIONS = ['publications', 'blog', 'literature']
 
@@ -33,6 +34,9 @@ export default function Corners({ section, jump }: CornersProps) {
           {SECTIONS.map(id => (
             <li key={id}><a {...to(id)} aria-current={section === id || undefined}>{id}</a></li>
           ))}
+          <li className="fun-link">
+            <a href="/fun/" aria-label="fun" aria-current={section === 'fun' || undefined}><FunWord /><LoopArrow /></a>
+          </li>
         </ul>
       </nav>
 
