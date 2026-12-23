@@ -3,6 +3,7 @@ title: "Thesis Acknowledgements"
 date: "2026-03-30"
 section: "chemistry"
 category: "blog"
+oneLiner: "My thanks to everyone who made my PhD possible."
 excerpt: "The acknowledgements section of my PhD thesis"
 pdfUrl: "/pdfs/MHS_acks.pdf"  # Optional, only for publications
 ---

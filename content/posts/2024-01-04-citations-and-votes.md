@@ -3,6 +3,7 @@ title: "Do we vote for papers that end up with more citations?"
 date: 2024-01-04
 section: chemistry
 category: blog
+oneLiner: "A retrospective on the Jacobsen Group's PoTY exercise"
 ---
 
 ## Methods
