@@ -4,6 +4,7 @@ import '@fontsource-variable/instrument-sans/wdth.css'
 import './home.css'
 import Background from '@/components/home/Background'
 import Item from '@/components/home/Item'
+import Spill from '@/components/home/Spill'
 import Track from '@/components/home/Track'
 import { getAllPosts } from '@/lib/posts'
 
@@ -33,6 +34,7 @@ export default async function HomePage() {
       <Background />
 
       <section className="panel hello" id="hello" data-panel="hello">
+        <Spill />
         <div className="shape shape-hello" aria-hidden="true"><i /><i /></div>
         <div className="intro">
           <h1 data-text><span>Hello, I’m Marcus.</span></h1>

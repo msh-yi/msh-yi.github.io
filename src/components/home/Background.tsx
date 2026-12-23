@@ -26,6 +26,7 @@ export default function Background() {
     const ctx = canvas?.getContext('2d')
     if (!canvas || !ctx) return
     const reduced = window.matchMedia(REDUCED)
+    const hello = document.getElementById('hello')
     let w = 0, h = 0, frame = 0, spread = 0
 
     const resize = () => {
@@ -48,11 +49,14 @@ export default function Background() {
       const t = reduced.matches ? 6 : time / 1000
       const pull = reduced.matches ? 0 : Math.min(Math.abs(scroll.velocity) * 2.2, 90)
       spread += (pull - spread) * 0.06
-      const size = w < 900 ? 0.6 : Math.min(1.5, w / 1300)
+      // The hello panel has its own animation, so the circles grow in after it
+      const box = hello?.getBoundingClientRect()
+      const gone = box ? Math.min(1, Math.max(Math.abs(box.left) / w, Math.abs(box.top) / h)) : 1
+      const size = (w < 900 ? 0.6 : Math.min(1.5, w / 1300)) * gone
       const span = SPAN * Math.max(w, 700)
 
       ctx.clearRect(0, 0, w, h)
-      for (const p of w < 900 ? PAIRS.slice(0, 3) : PAIRS) {
+      for (const p of size < 0.02 ? [] : w < 900 ? PAIRS.slice(0, 3) : PAIRS) {
         const a = p.a * size, b = p.b * size
         const cx = mod(p.x * Math.max(w, 700) - scroll.x * p.depth + 200, span) - 200
         const cy = p.y * h + Math.sin(t / 5 + p.x * 9) * 10
