@@ -50,7 +50,7 @@ interface Piece {
   axis: V; turn: number[]
   right: boolean; flip: number // which hand, and frames left of an inversion
   form: number // 0 a tetrahedral centre, 1 a voltammogram
-  shape: number; swap: number // which voltammogram, and frames left of a change to the next
+  shape: number; swap: number // which voltammogram, reversible until tapped, and frames left of a change to the next
 }
 
 function rotation([x, y, z]: V, angle: number) {
@@ -112,7 +112,7 @@ export default function Tetrahedra() {
         const heading = Math.random() * Math.PI * 2
         const piece: Piece = {
           x: r + Math.random() * (w - 2 * r), y: r + Math.random() * (h - 2 * r), vx: 0, vy: 0, r,
-          heading, wait: 0, swept: 0, flip: 0, form: 0, shape: i, swap: 0, right: i % 2 === 0, tints: i % 2 ? [b, a, c, d] : [a, b, c, d],
+          heading, wait: 0, swept: 0, flip: 0, form: 0, shape: 0, swap: 0, right: i % 2 === 0, tints: i % 2 ? [b, a, c, d] : [a, b, c, d],
           axis: randomAxis(), turn: rotation(randomAxis(), Math.random() * 6),
         }
         // On the first panel they spill out from behind the big circle.
@@ -205,9 +205,9 @@ export default function Tetrahedra() {
 
     const paint = () => {
       ctx.clearRect(0, 0, w, h)
-      ctx.globalAlpha = 0.72
       for (const [n, p] of pieces.entries()) {
         if (p.wait > 0) continue
+        ctx.globalAlpha = p.form > 0.5 ? 0.5 : 0.72 // voltammograms sit behind more text
         // Shrinks away as one thing and pops up as the other
         const size = p.r * Math.abs(2 * p.form - 1)
         if (p.form > 0.5) {
