@@ -3,6 +3,7 @@ title: "Dual-Ligand System for Mild Decarbonylative Suzuki−Miyaura Cross-Coupl
 date: "2026-03-09"
 section: "chemistry"
 category: "publications"
+oneLiner: "A pair of phosphine ligands discovered through pooling–deconvolution enable decarbonylative Suzuki couplings that are general across diverse (hetero)aryl coupling partners."
 featuredImage: "/images/chemistry/acs_catal_jan_2026_tile.jpeg"
 excerpt: "Sak, M. H.†; Jiang, Y.†; Jacobsen, E. N.; Liu, R. Y.<br><em>ACS Catal.</em> <strong>2026</strong>, <em>16</em>, 5432–5438. DOI: 10.1021/acscatal.5c08167"
 authors: "Marcus H. Sak†, Yichen Jiang†, Eric N. Jacobsen, Richard Y. Liu"
