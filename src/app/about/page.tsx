@@ -17,22 +17,17 @@ interface Row { when?: string; title: ReactNode; lines?: ReactNode[] }
 const Out = ({ to, children }: { to: string; children: ReactNode }) => <a href={to} target="_blank" rel="noopener noreferrer">{children}</a>
 
 const MERCK = 'https://www.merck.com/'
-const JOURNALS: Record<string, string> = {
-  'ACS Catal.': 'https://pubs.acs.org/journal/accacs',
-  'Angew. Chem. Int. Ed.': 'https://onlinelibrary.wiley.com/journal/15213773',
-  'Chem. Rev.': 'https://pubs.acs.org/journal/chreay',
-  'J. Am. Chem. Soc.': 'https://pubs.acs.org/journal/jacsat',
-  Nature: 'https://www.nature.com/',
-}
+const HARVARD = 'https://chemistry.harvard.edu/'
+const YALE = 'https://chem.yale.edu/'
 
 const TRAINING: Row[] = [
   { when: 'Aug 2026–present', title: <Out to="https://chemistry.mit.edu/">Massachusetts Institute of Technology</Out>, lines: [
-    'Postdoctoral Researcher, Department of Chemistry', 'With Yogesh Surendranath',
+    'Postdoctoral Researcher, Department of Chemistry', <>With <Out to="https://www.interphases.org/">Yogesh Surendranath</Out></>,
     'Electric-Field-Promoted Asymmetric Brønsted Acid Catalysis'] },
-  { when: 'Aug 2021–May 2026', title: 'Harvard University', lines: [
-    'Ph.D., Department of Chemistry and Chemical Biology', 'With Eric N. Jacobsen',
+  { when: 'Aug 2021–May 2026', title: <Out to={HARVARD}>Harvard University</Out>, lines: [
+    'Ph.D., Department of Chemistry and Chemical Biology', <>With <Out to="https://jacobsengroup.sites.fas.harvard.edu/">Eric N. Jacobsen</Out></>,
     'Thesis: Enzymatic Principles in Selective Small-Molecule Catalysis'] },
-  { when: '2017–2021', title: 'Yale University', lines: [
+  { when: '2017–2021', title: <Out to={YALE}>Yale University</Out>, lines: [
     <>B.S./M.S. in Chemistry, summa cum laude, <Out to="https://www.pbk.org/">Phi Beta Kappa</Out></>, 'GPA 3.98/4.00'] },
 ]
 
@@ -40,12 +35,12 @@ const RESEARCH: Row[] = [
   { when: 'Feb–Jun 2025', title: <><Out to={MERCK}>Merck &amp; Co., Inc.</Out>, Boston</>, lines: [
     'Visiting Scientist, Process R&D Enabling Technologies',
     'High-throughput and automated experimentation for combinatorial screening'] },
-  { when: 'Jan 2018–May 2021', title: 'Yale University', lines: [
-    'With Scott J. Miller', 'Peptide-catalyzed enantioselective reactions and associated mechanistic and computational studies'] },
+  { when: 'Jan 2018–May 2021', title: <Out to={YALE}>Yale University</Out>, lines: [
+    <>With <Out to="https://millerlab.yale.edu/">Scott J. Miller</Out></>, 'Peptide-catalyzed enantioselective reactions and associated mechanistic and computational studies'] },
   { when: 'May–Jul 2019', title: <Out to="https://www.uni-giessen.de/en">Justus-Liebig-Universität Giessen</Out>, lines: [
-    'With Peter R. Schreiner', 'Synthesis, computational studies, and matrix isolation of minimal mercaptocarbenes'] },
+    <>With <Out to="https://www.uni-giessen.de/fbz/fb08/Inst/organische-chemie/agschreiner">Peter R. Schreiner</Out></>, 'Synthesis, computational studies, and matrix isolation of minimal mercaptocarbenes'] },
   { when: 'Jun 2015–Jul 2016', title: <Out to="https://chemistry.nus.edu.sg/">National University of Singapore</Out>, lines: [
-    'With Yixin Lu', 'Asymmetric phosphine catalysis of [3 + 2] and [3 + 3] cycloadditions'] },
+    <>With <Out to="https://blog.nus.edu.sg/e0220151/">Yixin Lu</Out></>, 'Asymmetric phosphine catalysis of [3 + 2] and [3 + 3] cycloadditions'] },
 ]
 
 const IN_PROGRESS: Row[] = [
@@ -61,23 +56,23 @@ const TALKS: Row[] = [
   { when: 'Jul 2025', title: 'Catalytic Principles in Phosphonium Dealkylation towards P-Stereogenic Compounds', lines: [<><Out to="https://www.organicdivision.org/grs/">ACS DOC Graduate Research Symposium</Out>, San Diego, CA</>] },
   { when: 'Jun 2025', title: 'Catalytic Principles in Phosphonium Dealkylation towards P-Stereogenic Compounds', lines: [<><Out to="https://www.jnj.com/innovativemedicine/">Johnson &amp; Johnson</Out> Graduate Research Symposium, San Diego, CA</>] },
   { when: 'Jan 2025', title: 'Accelerating the Discovery of Cooperative Catalysis', lines: [<><Out to="https://rowansci.com/">Rowan Scientific</Out> Lecture Series, Boston, MA</>] },
-  { when: 'May 2023', title: 'Catalytic Enantioselective Arbuzov Reaction by Ion Pair Reorganization', lines: ['Harvard Chemistry & Chemical Biology Symposium, Cambridge, MA'] },
+  { when: 'May 2023', title: 'Catalytic Enantioselective Arbuzov Reaction by Ion Pair Reorganization', lines: [<><Out to={HARVARD}>Harvard Chemistry &amp; Chemical Biology</Out> Symposium, Cambridge, MA</>] },
   { when: '2015', title: <Out to="https://doi.org/10.1109/ISSNIP.2015.7106930">Efficient data retrieval for large-scale smart city applications through applied Bayesian inference</Out>, lines: [
     'IEEE International Conference on Intelligent Sensors, Sensor Networks, and Information Processing, Singapore (Best Paper Nomination)'] },
 ]
 
 const AWARDS: Row[] = [
   { when: '2024–2026', title: 'Industry-Sponsored Research Fellowship', lines: [<><Out to={MERCK}>Merck &amp; Co., Inc.</Out></>] },
-  { when: '2023', title: 'Certificate of Distinction in Teaching', lines: ['Harvard University'] },
-  { when: '2021', title: 'Exceptional Distinction in the Major', lines: ['Yale University, first award since 2015'] },
-  { when: '2021', title: 'Werner Bergmann Prize for Outstanding Senior in Chemistry', lines: ['Yale University'] },
+  { when: '2023', title: 'Certificate of Distinction in Teaching', lines: [<><Out to={HARVARD}>Harvard University</Out></>] },
+  { when: '2021', title: 'Exceptional Distinction in the Major', lines: [<><Out to={YALE}>Yale University</Out>, first award since 2015</>] },
+  { when: '2021', title: 'Werner Bergmann Prize for Outstanding Senior in Chemistry', lines: [<><Out to={YALE}>Yale University</Out></>] },
   { when: '2019', title: <Out to="https://www.daad.de/rise/">DAAD Research Internship in Science and Engineering (RISE)</Out>, lines: [<><Out to="https://www.daad.de/en/">German Academic Exchange Service</Out></>] },
 ]
 
 const TEACHING: Row[] = [
-  { when: '2022–2023', title: 'Teaching Fellow, Harvard University', lines: [
+  { when: '2022–2023', title: <>Teaching Fellow, <Out to={HARVARD}>Harvard University</Out></>, lines: [
     'CHEM 105 (Advanced Organic Chemistry), CHEM 17 (Principles of Organic Chemistry), CHEM 20 (Organic Chemistry I)'] },
-  { when: '2018–2021', title: 'Quantitative Reasoning/Science Peer Tutor, Yale University', lines: [
+  { when: '2018–2021', title: <>Quantitative Reasoning/Science Peer Tutor, <Out to={YALE}>Yale University</Out></>, lines: [
     'General Chemistry I/II, Organic Chemistry I, Physical Chemistry I/II'] },
 ]
 
@@ -90,7 +85,7 @@ const MENTORING: Row[] = [
 ]
 
 const SERVICE: Row[] = [
-  { when: '2024–present', title: <Out to={JOURNALS['J. Am. Chem. Soc.']}>Journal of the American Chemical Society</Out>, lines: ['Peer reviewer (10 manuscripts)'] },
+  { when: '2024–present', title: <Out to="https://pubs.acs.org/journal/jacsat">Journal of the American Chemical Society</Out>, lines: ['Peer reviewer (10 manuscripts)'] },
   { when: '2024', title: <Out to="https://www.grc.org/stereochemistry-grs-conference/2024/">Stereochemistry Gordon Research Seminar</Out>, lines: ['Chair: managed finances, applications, and speaker program'] },
   { when: '2021–2022', title: <Out to="https://prescientist.org/">Letters to a Pre-Scientist</Out>, lines: [
     'STEM Professional: exchanged letters with rural middle-schoolers about experiences in STEM'] },
@@ -127,7 +122,7 @@ export default async function AboutPage() {
       title: <a href={`https://doi.org/${meta.doi}`} target="_blank" rel="noopener noreferrer" dangerouslySetInnerHTML={{ __html: meta.title }} />,
       lines: [
         <>{before}<strong>Marcus H. Sak</strong>{after}</>,
-        <><em>{meta.journal && JOURNALS[meta.journal] ? <Out to={JOURNALS[meta.journal]}>{meta.journal}</Out> : meta.journal}</em> <strong>{meta.year}</strong>, <em>{meta.volume}</em>, {meta.pages}</>,
+        <><em>{meta.journal}</em> <strong>{meta.year}</strong>, <em>{meta.volume}</em>, {meta.pages}</>,
       ],
     }
   })
