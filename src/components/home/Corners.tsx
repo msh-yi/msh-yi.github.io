@@ -27,7 +27,7 @@ export default function Corners({ section, jump }: CornersProps) {
   return (
     <>
       <nav className="corner corner-left" aria-label="Sections">
-        <a className="name" {...to('hello')} data-shown={section !== 'hello' || undefined}>marcus sak</a>
+        <a className="name" {...to('hello')}>marcus sak</a>
         <ul>
           <li><a href="/about/" aria-current={section === 'about' || undefined}>about</a></li>
           {SECTIONS.map(id => (

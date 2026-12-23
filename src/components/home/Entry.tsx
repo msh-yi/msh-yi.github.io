@@ -30,6 +30,16 @@ export function Byline({ meta }: Pick<Post, 'meta'>) {
   )
 }
 
+export function Links({ meta }: Pick<Post, 'meta'>) {
+  const tool = meta.pdfUrl?.startsWith('http')
+  return (
+    <>
+      {meta.doi && <a href={`https://doi.org/${meta.doi}`} target="_blank" rel="noopener noreferrer">DOI <span aria-hidden="true">↗</span></a>}
+      {meta.pdfUrl && <a href={meta.pdfUrl} target="_blank" rel="noopener noreferrer">{tool ? 'Open the tool' : 'PDF'} <span aria-hidden="true">↗</span></a>}
+    </>
+  )
+}
+
 const markdown: Components = {
   style: () => null,
   // `node` is react-markdown's own; the rest keeps ids that footnotes rely on
@@ -49,18 +59,12 @@ export default function Entry({ post, heading: Heading = 'h2' }: { post: Post; h
   const { meta, content } = post
   const title = titleOf(post)
   const slides = slidesFor(post)
-  const tool = meta.pdfUrl?.startsWith('http')
 
   return (
     <>
       <Heading className="title" data-text><span dangerouslySetInnerHTML={{ __html: title }} /></Heading>
       <Byline meta={meta} />
-      {(meta.doi || meta.pdfUrl) && (
-        <p className="links">
-          {meta.doi && <a href={`https://doi.org/${meta.doi}`} target="_blank" rel="noopener noreferrer">DOI <span aria-hidden="true">↗</span></a>}
-          {meta.pdfUrl && <a href={meta.pdfUrl} target="_blank" rel="noopener noreferrer">{tool ? 'Open the tool' : 'PDF'} <span aria-hidden="true">↗</span></a>}
-        </p>
-      )}
+      {(meta.doi || meta.pdfUrl) && <p className="links"><Links meta={meta} /></p>}
       {slides.length > 0 && <Slides images={slides} title={plain(title)} />}
       {meta.abstract && (
         <div className="paper">

@@ -7,7 +7,7 @@ import { getAllPosts } from '@/lib/posts'
 
 export const metadata: Metadata = {
   title: 'Marcus Sak',
-  description: 'Marcus Sak, postdoc in physical electrochemistry at MIT: publications, blog and literature talks.',
+  description: 'Marcus Sak is an organic chemist who trained at Harvard, currently doing a postdoc in physical electrochemistry at MIT.',
 }
 
 const SECTIONS = [
@@ -26,11 +26,11 @@ export default async function HomePage() {
       <section className="panel hello" id="hello" data-panel="hello">
         <div className="shape shape-hello" aria-hidden="true"><i /><i /></div>
         <div className="intro">
-          <h1 data-text><span>Hello, I’m Marcus.</span></h1>
+          <h1 data-text><span>Hello! I’m Marcus</span></h1>
           <p data-text>
             <span>
-              I’m a postdoc in physical electrochemistry at <a href="https://www.interphases.org/" target="_blank" rel="noopener noreferrer">MIT</a>.
-              Previously I was an organic chemist at <a href="https://jacobsengroup.sites.fas.harvard.edu/" target="_blank" rel="noopener noreferrer">Harvard</a>.
+              I’m an organic chemist who trained at <a href="https://jacobsengroup.sites.fas.harvard.edu/" target="_blank" rel="noopener noreferrer">Harvard</a>,
+              currently doing a postdoc in physical electrochemistry at <a href="https://www.interphases.org/" target="_blank" rel="noopener noreferrer">MIT</a>.
             </span>
           </p>
           <p className="links"><a href="/about/">About and CV</a></p>

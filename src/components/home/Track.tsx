@@ -22,11 +22,21 @@ export default function Track({ children }: { children: ReactNode }) {
     const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-panel]'))
     const dialogOpen = () => Boolean(document.querySelector('dialog[open]'))
 
+    // The panel at the centre of the window is the current one; site.css fades the rest.
+    let current: HTMLElement | null = null
+    const enter = (el: HTMLElement) => {
+      if (el === current) return
+      current?.removeAttribute('data-current')
+      current = el
+      el.dataset.current = ''
+      setSection(el.dataset.panel || 'hello')
+    }
+
     const sideways = () => {
       const off = new AbortController()
       const on = { signal: off.signal }
       let slots: Slot[] = []
-      let total = 1, vw = 1, frame = 0, target = scroll.x, current = ''
+      let total = 1, vw = 1, frame = 0, target = scroll.x
       let started = false
 
       const measure = () => {
@@ -49,20 +59,12 @@ export default function Track({ children }: { children: ReactNode }) {
         Math.abs(shortest(centre(s))) < Math.abs(shortest(centre(best))) ? s : best)
 
       const render = () => {
-        let closest = Infinity, name = current
         for (const s of slots) {
           const x = mod(s.left - scroll.x + s.width, total) - s.width
           s.el.style.transform = `translate3d(${x}px,0,0)`
           const away = x + s.width / 2 - vw / 2
           s.el.style.setProperty('--away', String(Math.max(-vw, Math.min(vw, away))))
-          if (Math.abs(away) < closest) {
-            closest = Math.abs(away)
-            name = s.el.dataset.panel || name
-          }
-        }
-        if (name !== current) {
-          current = name
-          setSection(name)
+          if (x <= vw / 2 && x + s.width > vw / 2) enter(s.el)
         }
       }
 
@@ -173,12 +175,13 @@ export default function Track({ children }: { children: ReactNode }) {
     const stacked = () => {
       goTo.current = el => el.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth' })
       const seen = new IntersectionObserver(entries => {
-        for (const e of entries) if (e.isIntersecting) setSection((e.target as HTMLElement).dataset.panel || 'hello')
-      }, { rootMargin: '-45% 0px -50% 0px' })
+        for (const e of entries) if (e.isIntersecting) enter(e.target as HTMLElement)
+      }, { rootMargin: '-55% 0px -44% 0px' })
       panels.forEach(el => seen.observe(el))
       return () => seen.disconnect()
     }
 
+    root.dataset.live = ''
     let stop = wide.matches ? sideways() : stacked()
     const swap = () => { stop(); stop = wide.matches ? sideways() : stacked() }
     wide.addEventListener('change', swap)

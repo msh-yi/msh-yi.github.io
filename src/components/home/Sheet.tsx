@@ -8,12 +8,13 @@ interface SheetProps {
   title: string // HTML from front matter
   summary: ReactNode
   action: string
+  links?: ReactNode // shown beside the button
   children: ReactNode
 }
 
 // The clickable title of an item, and the full-screen sheet it opens.
 // The address becomes #slug while open, so an open item can be shared.
-export default function Sheet({ slug, title, summary, action, children }: SheetProps) {
+export default function Sheet({ slug, title, summary, action, links, children }: SheetProps) {
   const dialog = useRef<HTMLDialogElement>(null)
 
   const open = useCallback(() => {
@@ -41,9 +42,12 @@ export default function Sheet({ slug, title, summary, action, children }: SheetP
     <>
       <h3 data-text><span dangerouslySetInnerHTML={{ __html: title }} /></h3>
       {summary}
-      <button type="button" className="open" onClick={open}>
-        {action} <span aria-hidden="true">+</span>
-      </button>
+      <p className="links">
+        <button type="button" className="open" onClick={open}>
+          {action} <span aria-hidden="true">+</span>
+        </button>
+        {links}
+      </p>
       <dialog ref={dialog} id={slug} className="sheet" onClose={closed} aria-label={title.replace(/<[^>]+>/g, '')}>
         <button type="button" className="close" onClick={() => dialog.current?.close()}>
           Close <span aria-hidden="true">×</span>

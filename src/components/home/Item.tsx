@@ -1,6 +1,6 @@
 // src/components/home/Item.tsx
 import { Post } from '@/lib/utils'
-import Entry, { Byline, plain, slidesFor, titleOf } from './Entry'
+import Entry, { Byline, Links, plain, slidesFor, titleOf } from './Entry'
 import Sheet from './Sheet'
 
 // Set DRAFT=1 to mark items that still need a one-liner.
@@ -27,7 +27,7 @@ export default function Item({ post, tint }: { post: Post; tint: number }) {
       data-long={plain(title).length > 95 || undefined}>
       <div className="text">
         {opens ? (
-          <Sheet slug={slug} title={title} summary={summary}
+          <Sheet slug={slug} title={title} summary={summary} links={meta.category === 'publications' && <Links meta={meta} />}
             action={slides.length ? `${slides.length} slides` : meta.abstract ? 'Read more' : 'Read the post'}>
             <Entry post={post} />
           </Sheet>
@@ -35,9 +35,7 @@ export default function Item({ post, tint }: { post: Post; tint: number }) {
           <>
             <h3 data-text><span>{title}</span></h3>
             {summary}
-            <a className="open" href={meta.pdfUrl} target="_blank" rel="noopener noreferrer">
-              {meta.pdfUrl?.startsWith('http') ? 'Open the tool' : 'Read the PDF'} <span aria-hidden="true">↗</span>
-            </a>
+            <p className="links"><Links meta={meta} /></p>
           </>
         )}
       </div>
