@@ -7,7 +7,7 @@ import { getAllPosts } from '@/lib/posts'
 
 export const metadata: Metadata = {
   title: 'Marcus Sak',
-  description: 'Marcus Sak did a PhD in organic chemistry at Harvard and is now a postdoc at MIT learning physical electrochemistry.',
+  description: 'Marcus Sak',
 }
 
 const SECTIONS = [
