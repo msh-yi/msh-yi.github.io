@@ -1,6 +1,6 @@
 // src/app/fun/page.tsx
 import type { Metadata } from 'next'
-import Corners from '@/components/home/Corners'
+import Link from 'next/link'
 import { Cake, Cloche, Easel } from '@/components/fun/Doodles'
 import Jar from '@/components/fun/Jar'
 import Oven from '@/components/fun/Oven'
@@ -30,7 +30,7 @@ export default function FunPage() {
         </a>
       </div>
       <Pantry />
-      <Corners section="fun" />
+      <nav className="corner corner-left" aria-label="Sections"><Link href="/#hello">back to work (boo!)</Link></nav>
     </div>
   )
 }

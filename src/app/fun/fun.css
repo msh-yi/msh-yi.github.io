@@ -1,6 +1,8 @@
 /* src/app/fun/fun.css */
 .site[data-section='fun'] { --select: var(--deep-blue); }
 .site .pantry { z-index: 5; }
+/* One way out, in a slimmer strip */
+.site[data-section='fun'] .corner { font-size: 19px; font-weight: 650; font-stretch: 85%; display: flex; align-items: center; }
 .fun { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 1240px; margin: 0 auto; padding: 22px var(--gutter) 90px; }
 
 .site .fun h1 { grid-column: 1 / -1; font-size: clamp(150px, 47vw, 330px); font-weight: 700; font-stretch: 75%; line-height: 0.78; letter-spacing: -0.05em; padding: 0.03em 0 0.1em; cursor: default; user-select: none; -webkit-user-select: none; }
@@ -113,6 +115,12 @@
   .site .fun .label p { font-size: 18px; }
   .site .oven h2 { font-size: clamp(32px, 3.6vw, 46px); }
   .site .oven .label p { font-size: 16px; }
+}
+@media (min-width: 900px) and (min-height: 560px) {
+  .site.page[data-section='fun'] { padding-bottom: 70px; }
+  .site.page[data-section='fun']::after { height: 68px; }
+  .site.page[data-section='fun'] .bg { height: calc(100% - 68px); }
+  .site[data-section='fun'] .corner { bottom: 20px; }
 }
 @media (min-width: 1100px) {
   .site .bicarb .label { position: absolute; }

@@ -2,6 +2,7 @@
 'use client'
 
 import { MouseEvent, useState } from 'react'
+import Signature from './Signature'
 
 const SECTIONS = ['publications', 'blog', 'literature']
 
@@ -19,7 +20,7 @@ interface CornersProps {
   jump?: (id: string) => (e: MouseEvent) => void // only on the home page
 }
 
-// Section links bottom left and outside links bottom right, on every page.
+// Section links bottom left and outside links bottom right, on every page but fun.
 export default function Corners({ section, jump }: CornersProps) {
   const [open, setOpen] = useState(false)
   const to = (id: string) => ({ href: jump ? `#${id}` : `/#${id}`, onClick: jump?.(id) })
@@ -27,14 +28,14 @@ export default function Corners({ section, jump }: CornersProps) {
   return (
     <>
       <nav className="corner corner-left" aria-label="Sections">
-        <a className="name" {...to('hello')}>Marcus Sak</a>
+        <a className="name" {...to('hello')}><Signature /></a>
         <ul>
           <li><a href="/about/" aria-current={section === 'about' || undefined}>about</a></li>
           {SECTIONS.map(id => (
             <li key={id}><a {...to(id)} aria-current={section === id || undefined}>{id}</a></li>
           ))}
           <li className="fun-link">
-            <a href="/fun/" aria-current={section === 'fun' || undefined}>
+            <a href="/fun/">
               fun
               <svg aria-hidden="true" viewBox="0 0 28 22" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M2 15C8 21 15 17 13 11C11.5 6.5 6 9 9 13.5C12.5 18.5 21 14 24 5M18.5 6.5L24.3 4.3L26.3 10" />
