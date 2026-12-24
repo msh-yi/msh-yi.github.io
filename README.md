@@ -14,7 +14,7 @@ npm run build  # static export to ./out
 ## Layout
 
 - `content/posts/`: one Markdown file per item, with front matter: `title`, `date`, `category` (`publications`, `blog` or `literature`), and optionally `oneLiner`, `pdfUrl`, and for papers `authors`, `journal`, `year`, `volume`, `pages`, `doi`, `figure`, `figureAlt`, `abstract`
-- `src/app/page.tsx`: home page; `src/app/about/page.tsx`: About and CV text; `src/app/fun/`: fun page and its styles
+- `src/app/page.tsx`: home page; `src/app/about/page.tsx`: About text; `src/lib/cv.tsx`: CV entries, which also make `/cv.md` and agent mode; `src/app/fun/`: fun page and its styles
 - `src/app/site.css`: all styles
 - `src/components/fun/`: the fun page's drawings, jar, falling ingredients and oven (new bakes go in the list in `Oven.tsx`)
 - `src/components/home/`: the snapping track (`Track.tsx`; `STIFFNESS` sets how quickly cells settle), corner links, tetrahedra (which become cyclic voltammograms behind the CV; their shapes are saved in `cvShapes.json`, made by `scripts/cv-shapes.mjs`) and item views
