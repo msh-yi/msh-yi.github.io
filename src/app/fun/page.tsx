@@ -15,7 +15,6 @@ export default function FunPage() {
     <div className="site page" data-section="fun">
       <div className="fun">
         <h1 aria-label="Fun"><span aria-hidden="true">F</span><span aria-hidden="true">u</span><span aria-hidden="true">n</span></h1>
-        <Signature />
         <a className="toy bicarb" href="https://bicarb.substack.com/" target="_blank" rel="noopener noreferrer">
           <div className="label"><h2>bicarb</h2><p>My kitchen notebook</p></div>
           <Cake />
@@ -32,7 +31,10 @@ export default function FunPage() {
         </a>
       </div>
       <Pantry />
-      <nav className="corner corner-left" aria-label="Sections"><Link href="/#hello">back to work (boo!)</Link></nav>
+      <nav className="corner corner-left" aria-label="Sections">
+        <Link href="/#hello">back to work (boo!)</Link>
+        <Signature />
+      </nav>
     </div>
   )
 }
