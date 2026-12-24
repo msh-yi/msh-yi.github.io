@@ -116,7 +116,6 @@ body { margin: 0; }
 /* Corner links */
 .site .corner { position: fixed; z-index: 10; font-size: 14px; line-height: 1.5; letter-spacing: -0.01em; }
 .site .corner a { text-decoration: none; transition: color 0.15s; }
-.site .signature { display: block; width: 116px; height: auto; margin-left: -1px; }
 .site .corner [aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 
 /* Fun has an arrow that loops, and redraws itself when pointed at */
@@ -235,7 +234,7 @@ body { margin: 0; }
   .site .fun-link { grid-row: span 2; align-self: center; }
   .site .corner-right ul { grid-template-rows: repeat(3, auto); }
   .site .corner-right button { display: none; }
-  .site .name { display: block; width: fit-content; margin-bottom: 3px; }
+  .site .name { display: block; font-weight: 650; }
   .site .paper { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 5vw; }
 
   /* Scrolling pages: text passes under a strip that holds the corner links */
@@ -297,7 +296,7 @@ body { margin: 0; }
   .site .corner-left { left: 0; right: 0; background: var(--paper); padding: 0 var(--gutter); border-top: 1.5px solid var(--ink); }
   .site .corner-left ul { display: flex; gap: clamp(8px, 3vw, 24px); }
   .site .corner-left a { display: block; line-height: 28px; }
-  .site .corner-left .name { width: fit-content; padding-top: 9px; }
+  .site .corner-left .name { width: fit-content; padding-top: 8px; font-size: 15px; line-height: 20px; font-weight: 650; }
   /* No room beside the other links on a phone, so fun sits above the last one */
   @media (max-width: 520px) {
     .site .corner-left ul { position: relative; width: fit-content; }

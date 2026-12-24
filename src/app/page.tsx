@@ -30,8 +30,8 @@ export default async function HomePage() {
           <h1 data-text><span>Hello! I’m Marcus</span></h1>
           <p data-text>
             <span>
-              I did my PhD in organic chemistry at <a href="https://jacobsengroup.sites.fas.harvard.edu/" target="_blank" rel="noopener noreferrer">Harvard</a>.<br />
-              I’m now a postdoc at <a href="https://www.interphases.org/" target="_blank" rel="noopener noreferrer">MIT</a> learning physical electrochemistry.
+              I’m an organic chemist who trained at <a href="https://jacobsengroup.sites.fas.harvard.edu/" target="_blank" rel="noopener noreferrer">Harvard</a>.<br />
+              I’m now at <a href="https://www.interphases.org/" target="_blank" rel="noopener noreferrer">MIT</a> learning physical electrochemistry.
             </span>
           </p>
           <p className="links"><a href="/about/">About</a></p>

@@ -1,4 +1,4 @@
-// src/components/home/Signature.tsx
+// src/components/fun/Signature.tsx
 // Traced from handwriting; public/images/marcus-sak.svg is the same drawing as a file.
 const Signature = () => (
   <svg className="signature" viewBox="0 0 300 50.1" fill="currentColor" fillRule="evenodd" role="img" aria-label="Marcus Sak">

@@ -2,7 +2,6 @@
 'use client'
 
 import { MouseEvent, useState } from 'react'
-import Signature from './Signature'
 
 const SECTIONS = ['publications', 'blog', 'literature']
 
@@ -28,7 +27,7 @@ export default function Corners({ section, jump }: CornersProps) {
   return (
     <>
       <nav className="corner corner-left" aria-label="Sections">
-        <a className="name" {...to('hello')}><Signature /></a>
+        <a className="name" {...to('hello')}>Marcus Sak</a>
         <ul>
           <li><a href="/about/" aria-current={section === 'about' || undefined}>about</a></li>
           {SECTIONS.map(id => (
