@@ -34,7 +34,7 @@ export default function Corners({ section, jump }: CornersProps) {
             <li key={id}><a {...to(id)} aria-current={section === id || undefined}>{id}</a></li>
           ))}
           <li className="fun-link">
-            <a href="https://bicarb.substack.com" target="_blank" rel="noopener noreferrer">
+            <a href="/fun/" aria-current={section === 'fun' || undefined}>
               fun
               <svg aria-hidden="true" viewBox="0 0 28 22" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M2 15C8 21 15 17 13 11C11.5 6.5 6 9 9 13.5C12.5 18.5 21 14 24 5M18.5 6.5L24.3 4.3L26.3 10" />

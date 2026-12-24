@@ -1,10 +1,36 @@
 // src/app/fun/page.tsx
-// Old address, kept so existing links still work.
-export default function MovedPage() {
+import type { Metadata } from 'next'
+import Corners from '@/components/home/Corners'
+import { Cake, Cloche, Easel } from '@/components/fun/Doodles'
+import Jar from '@/components/fun/Jar'
+import Oven from '@/components/fun/Oven'
+import Pantry from '@/components/fun/Pantry'
+import './fun.css'
+
+export const metadata: Metadata = { title: 'Fun · Marcus Sak', description: 'Marcus Sak' }
+
+export default function FunPage() {
   return (
-    <>
-      <meta httpEquiv="refresh" content="0;url=https://bicarb.substack.com" />
-      <p className="moved">This page has moved <a href="https://bicarb.substack.com">here</a>.</p>
-    </>
+    <div className="site page" data-section="fun">
+      <div className="fun">
+        <h1 aria-label="Fun"><span aria-hidden="true">F</span><span aria-hidden="true">u</span><span aria-hidden="true">n</span></h1>
+        <a className="toy bicarb" href="https://bicarb.substack.com/" target="_blank" rel="noopener noreferrer">
+          <div className="label"><h2>bicarb</h2><p>A chemist’s kitchen notebook</p></div>
+          <Cake />
+        </a>
+        <Jar />
+        <Oven />
+        <a className="toy atlas" href="https://msh-yi.github.io/themenuatlas/#/" target="_blank" rel="noopener noreferrer">
+          <div className="label"><h2>The Menu Atlas</h2><p>What the world’s best restaurants are cooking</p></div>
+          <Cloche />
+        </a>
+        <a className="toy deviant" href="https://www.deviantart.com/mshyi" target="_blank" rel="noopener noreferrer">
+          <div className="label"><h2>DeviantArt</h2><p>Digital art, since 2013</p></div>
+          <Easel />
+        </a>
+      </div>
+      <Pantry />
+      <Corners section="fun" />
+    </div>
   )
 }
