@@ -3,12 +3,14 @@
 
 import { MouseEvent, useState } from 'react'
 import { pour } from './Pantry'
+import { rattle } from './sounds'
 
 export default function Jar() {
   const [shakes, setShakes] = useState(0)
   const shake = (e: MouseEvent<HTMLButtonElement>) => {
     const b = e.currentTarget.getBoundingClientRect()
     pour(b.left + b.width / 2, b.top + b.height * 0.2)
+    rattle()
     setShakes(n => n + 1)
   }
 

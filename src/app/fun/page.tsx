@@ -15,7 +15,7 @@ export default function FunPage() {
       <div className="fun">
         <h1 aria-label="Fun"><span aria-hidden="true">F</span><span aria-hidden="true">u</span><span aria-hidden="true">n</span></h1>
         <a className="toy bicarb" href="https://bicarb.substack.com/" target="_blank" rel="noopener noreferrer">
-          <div className="label"><h2>bicarb</h2><p>A chemist’s kitchen notebook</p></div>
+          <div className="label"><h2>bicarb</h2><p>My kitchen notebook</p></div>
           <Cake />
         </a>
         <Jar />
@@ -25,7 +25,7 @@ export default function FunPage() {
           <Cloche />
         </a>
         <a className="toy deviant" href="https://www.deviantart.com/mshyi" target="_blank" rel="noopener noreferrer">
-          <div className="label"><h2>DeviantArt</h2><p>Digital art, since 2013</p></div>
+          <div className="label"><h2>DeviantArt</h2><p>Digital art, pre-AI</p></div>
           <Easel />
         </a>
       </div>

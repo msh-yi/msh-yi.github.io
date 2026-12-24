@@ -42,6 +42,7 @@
 .doodle text { fill: var(--ink); stroke: none; font-size: 27px; font-weight: 700; font-stretch: 80%; text-anchor: middle; }
 .doodle .strokes { stroke-width: 15; }
 .doodle .window { fill: #3b3b3b; transition: fill 0.4s; }
+.oven .doodle text { fill: #fff; font-size: 24px; }
 .doodle .bun { opacity: 0; }
 .oven[data-baking] .window { fill: #ffd9a0; }
 .oven[data-baking] .bun { opacity: 1; }
@@ -80,7 +81,7 @@
   .jar .doodle[data-shaken] { animation: shake 0.6s ease-in-out; }
   .jar:hover .doodle:not([data-shaken]) { animation: shake 0.6s ease-in-out; }
   .oven[data-baking] .doodle { animation: rattle 0.16s linear infinite; }
-  .oven[data-baking] .bun { animation: grow 1.3s ease-out; }
+  .oven[data-baking] .bun { animation: grow 1.6s ease-out; }
 }
 @keyframes hop { 0%, 64%, 100% { transform: none; } 72% { transform: scale(1.08, 0.86); } 82% { transform: translateY(-9%) scale(0.95, 1.06); } 92% { transform: scale(1.04, 0.95); } }
 @keyframes breathe { 50% { transform: scale(0.97, 1.09); } }

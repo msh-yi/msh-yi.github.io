@@ -2,6 +2,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { bake as hum, ding } from './sounds'
 
 // Bakes from bicarb.substack.com. Add new ones here.
 const BAKES = [
@@ -24,6 +25,8 @@ const BAKES = [
   ['elote-mexican-street-corn-bread', 'Elote (Mexican street corn) bread'],
 ]
 
+const TIME = 1600 // milliseconds in the oven, as in fun.css
+
 export default function Oven() {
   const [pick, setPick] = useState(-1)
   const [baking, setBaking] = useState(false)
@@ -33,11 +36,13 @@ export default function Oven() {
   const bake = () => {
     if (baking) return
     setBaking(true)
+    hum(TIME / 1000)
     timer.current = window.setTimeout(() => {
       // Never the same bake twice in a row
       setPick(old => (old + 1 + Math.floor(Math.random() * (BAKES.length - 1))) % BAKES.length)
       setBaking(false)
-    }, 1300)
+      ding()
+    }, TIME)
   }
 
   return (
@@ -48,7 +53,7 @@ export default function Oven() {
           <a href={`https://bicarb.substack.com/p/${BAKES[pick][0]}`} target="_blank" rel="noopener noreferrer">{BAKES[pick][1]}</a>
         )}</p>
       </div>
-      <button type="button" onClick={bake} aria-label="Bake something at random">
+      <button type="button" onClick={bake} aria-label={pick < 0 ? 'Bake something at random' : 'Bake again'}>
         <svg className="doodle" viewBox="0 0 200 176" aria-hidden="true">
           <path className="white" d="M44 158V170M156 158V170" />
           <path className="white" d="M28 18Q100 10 172 18Q177 90 172 158Q100 166 28 158Q22 90 28 18Z" />
@@ -56,6 +61,7 @@ export default function Oven() {
           <g className="face"><circle cx="82" cy="33" r="4.5" /><circle cx="118" cy="33" r="4.5" /><path d="M91 40Q100 49 109 40" /></g>
           <circle className="hot" cx="46" cy="37" r="8" /><circle className="blue" cx="154" cy="37" r="8" />
           <path className="window" d="M46 82Q100 77 154 82Q158 114 154 142Q100 148 46 142Q42 114 46 82Z" />
+          {pick >= 0 && !baking && <><text x="100" y="108">bake</text><text x="100" y="131">again</text></>}
           <g className="bun"><path className="yellow" d="M72 132Q64 104 100 102Q136 104 128 132Q100 137 72 132Z" /><path className="thin" d="M88 112l5 6M104 109l5 6" /></g>
           <path className="none" d="M58 69H142" />
         </svg>
